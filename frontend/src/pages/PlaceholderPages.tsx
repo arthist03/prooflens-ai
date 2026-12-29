@@ -4,20 +4,20 @@ import { StatusBanner } from '../components/ui/StatusBanner';
 
 interface ModuleNoticeProps {
   title: string;
-  phaseLabel: string;
+  statusTitle: string;
   summary: string;
 }
 
-function ModuleFoundationPage({ title, phaseLabel, summary }: ModuleNoticeProps) {
+function ModuleNoticePage({ title, statusTitle, summary }: ModuleNoticeProps) {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="m-0 text-3xl font-semibold [text-wrap:balance]">{title}</h1>
-      <StatusBanner tone="info" title={`Scheduled for ${phaseLabel}`}>
+      <StatusBanner tone="info" title={statusTitle}>
         {summary}
       </StatusBanner>
       <Card>
         <p className="m-0 text-sm text-text-secondary">
-          Foundation route verified. No placeholder metrics or fabricated outputs are displayed prior to real implementation.
+          No placeholder metrics or synthetic activity are displayed prior to real engine verification.
         </p>
       </Card>
     </div>
@@ -26,20 +26,20 @@ function ModuleFoundationPage({ title, phaseLabel, summary }: ModuleNoticeProps)
 
 export function ReconcilePage() {
   return (
-    <ModuleFoundationPage
+    <ModuleNoticePage
       title="Transaction reconciliation"
-      phaseLabel="Phase 11"
-      summary="Bank CSV import, column mapping, exact minor unit indexing, and bipartite 1 to 1 matching will be implemented and benchmarked in Phase 11."
+      statusTitle="Module in development"
+      summary="Bank CSV import, column mapping, exact minor unit indexing, and 1 to 1 match explanations are currently in development."
     />
   );
 }
 
 export function BenchmarksPage() {
   return (
-    <ModuleFoundationPage
+    <ModuleNoticePage
       title="Public evaluation benchmarks"
-      phaseLabel="Phase 19"
-      summary="Reproducible OCR, preprocessing, and calibrated confidence metrics from held out datasets will be published here starting in Phase 19."
+      statusTitle="Reproducible benchmarks coming soon"
+      summary="OCR, preprocessing, and calibrated confidence metrics from held out datasets will be published here once evaluation pipelines run."
     />
   );
 }
@@ -50,9 +50,9 @@ export function DocsPage() {
       <h1 className="m-0 text-3xl font-semibold [text-wrap:balance]">Architecture and privacy</h1>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
-          <h2 className="m-0 text-xl font-semibold">Mode A local first execution</h2>
+          <h2 className="m-0 text-xl font-semibold">Local first browser execution</h2>
           <p className="mt-2 text-sm text-text-secondary">
-            Browser OCR, arithmetic verification, and reconciliation operate locally without requiring backend uptime or user accounts.
+            Browser OCR, arithmetic verification, and reconciliation run locally without requiring server availability or user accounts.
           </p>
         </Card>
         <Card>
@@ -68,10 +68,10 @@ export function DocsPage() {
 
 export function FeedbackPage() {
   return (
-    <ModuleFoundationPage
+    <ModuleNoticePage
       title="Anonymous feedback"
-      phaseLabel="Phase 15"
-      summary="Privacy preserving rating and category submission (without mandatory email or document content) will connect to Mode B in Phase 15."
+      statusTitle="Module in development"
+      summary="Privacy preserving rating and category submission without mandatory email or document payloads will connect here shortly."
     />
   );
 }

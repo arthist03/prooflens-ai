@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProofLens AI — Phase 4 Interactive Synthetic Prototype</title>
+  <title>ProofLens AI — Interactive Synthetic UI Prototype</title>
   <style>
     :root {
       --bg-canvas: #F8FAFC;
@@ -642,7 +642,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="synthetic-banner" role="note">
-    PHASE 4 UI/UX PROTOTYPE — ALL DOCUMENTS, TRANSACTIONS, AND BENCHMARKS BELOW ARE SYNTHETIC PLACEHOLDER DATA
+    INTERACTIVE UI/UX PROTOTYPE — ALL DOCUMENTS, TRANSACTIONS, AND BENCHMARKS BELOW ARE SYNTHETIC PLACEHOLDER DATA
   </div>
 
   <div class="nav-shell">
@@ -915,7 +915,7 @@
     <section id="view-benchmarks" data-view="benchmarks" class="hidden">
       <h1 class="section-title" style="font-size:36px;line-height:40px;">Public evaluation benchmarks</h1>
       <p class="muted" style="margin-bottom:24px;">
-        Design preview using synthetic placeholder rows. Actual reproducible metrics will populate in Phase 19 from held out datasets.
+        Design preview using synthetic placeholder rows. Actual reproducible metrics will populate once evaluation pipelines run on held out datasets.
       </p>
       <div class="card" style="margin-bottom:24px;">
         <h2 class="section-title" style="font-size:20px;line-height:28px;">Pipeline comparison (Synthetic placeholder layout)</h2>
@@ -1019,7 +1019,7 @@
   </main>
 
   <footer class="footer">
-    <span>ProofLens AI — Open source privacy first document verification (Phase 4 Prototype)</span>
+    <span>ProofLens AI — Open source privacy first document verification (Interactive Prototype)</span>
     <span>Local processing mode · Zero login required</span>
   </footer>
 
@@ -1289,7 +1289,7 @@
       document.getElementById("feedbackForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const fbStatus = document.getElementById("fbStatus");
-        fbStatus.textContent = "Prototype feedback recorded locally (no network transmission in Phase 4).";
+        fbStatus.textContent = "Prototype feedback recorded locally (no network transmission in prototype mode).";
         fbStatus.classList.remove("hidden");
       });
 

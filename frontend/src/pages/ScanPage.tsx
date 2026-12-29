@@ -26,10 +26,10 @@ export function ScanPage() {
               to="/docs"
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-primary bg-primary px-3 py-2 text-base font-semibold text-primary-foreground hover:bg-primary-hover transition-colors duration-300 ease-ease-craft"
             >
-              Upload opens in Phase 6
+              Read privacy architecture
             </Link>
             <Button variant="secondary" disabled aria-disabled="true">
-              Sample documents (Phase 6)
+              Sample documents (Coming soon)
             </Button>
           </div>
           <p className="m-0 inline-flex items-center gap-2 text-sm text-text-secondary">
@@ -39,8 +39,8 @@ export function ScanPage() {
         </div>
       </Card>
 
-      <StatusBanner tone="info" title="Phase 5 Foundation Active">
-        Routing, theme tokens, accessibility landmarks, TypeScript strictness, and backend health checks are live. Document upload, crop/rotate, and Web Worker OCR are scheduled in Phases 6 and 7.
+      <StatusBanner tone="info" title="Local-first document verification">
+        Core navigation, accessible theme controls, and service health monitoring are active. Document upload, browser OCR, and exact arithmetic verification are in active development.
       </StatusBanner>
     </div>
   );

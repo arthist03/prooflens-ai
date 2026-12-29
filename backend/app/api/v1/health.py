@@ -40,6 +40,6 @@ async def health_ready(settings: SettingsDep) -> ReadyHealthResponse:
     return ReadyHealthResponse(
         status="ok",
         version=settings.app_version,
-        database="not_configured_phase5",
-        redis="not_configured_phase5",
+        database="not_configured",
+        redis="not_configured",
     )
