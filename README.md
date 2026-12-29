@@ -2,7 +2,7 @@
 
 **Trust every number.**
 
-ProofLens AI is an open-source, privacy-first AI document intelligence, arithmetic verification, and transaction reconciliation platform. Users scan receipts, invoices, and bills alongside bank transaction CSVs to extract structured fields, verify arithmetic, detect potential duplicates, reconcile transactions, trace values back to source coordinates, and export corrected results—running locally in the browser by default.
+ProofLens AI is an open-source, privacy-first **AI Expense Auditor** that helps people and businesses find where they may be losing money. Users scan receipts, invoices, and bills alongside bank transaction CSVs to extract structured fields, verify arithmetic, surface overcharges and tax mismatches, detect duplicate bills, reconcile unmatched transactions, trace values back to source coordinates, and export corrected results—running locally in the browser by default.
 
 > **Disclaimer:** ProofLens AI assists human document review. It never claims that a document is legally valid, authentic, non-fraudulent, or financially certified based solely on a model prediction or arithmetic check.
 
@@ -10,7 +10,7 @@ ProofLens AI is an open-source, privacy-first AI document intelligence, arithmet
 
 ## Problem Statement
 
-Freelancers, students, small business owners, and bookkeepers routinely handle messy receipts, multi-format invoices, tax discrepancies, and tedious bank CSV reconciliation. Commercial platforms require recurring subscriptions and upload sensitive financial records to third-party servers, while raw open-source OCR libraries return unstructured text without monetary arithmetic checks, source-coordinate traceability, calibrated uncertainty, or bank matching.
+People and businesses quietly lose money every month to vendor billing mistakes, miscalculated taxes, missed discounts, duplicate invoice submissions, and unreconciled card charges. Commercial platforms require recurring subscriptions and upload sensitive financial records to third-party servers, while raw open-source OCR libraries return unstructured text without arithmetic auditing, source-coordinate traceability, calibrated uncertainty, or bank matching.
 
 ## Target Users
 

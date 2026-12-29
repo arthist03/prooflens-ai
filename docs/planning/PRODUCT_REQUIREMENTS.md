@@ -2,8 +2,8 @@
 
 ## 1. Problem Statement
 
-People and small organizations handling receipts, vendor bills, and bank statements face three recurring problems:
-1. **Manual data entry and silent arithmetic mistakes** (misread tax, missed discounts, rounding errors, duplicated receipts).
+People and businesses quietly lose money to subtle expense leaks across receipts, vendor bills, and bank statements—facing three recurring problems:
+1. **Unnoticed money leaks and silent arithmetic mistakes** (vendor overcharges, misread tax, missed discounts, duplicate bills, unreconciled charges).
 2. **Privacy and cost barriers** in commercial SaaS/API tools that require subscriptions and upload financial records to third-party servers.
 3. **Lack of transparency in AI extractors**, which present guesses as facts without bounding-box evidence, calibrated uncertainty, or reproducible evaluation benchmarks.
 

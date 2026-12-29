@@ -131,8 +131,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <footer className="border-t border-border px-4 py-6">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 text-xs text-text-secondary">
-          <span>ProofLens AI · Privacy first document verification</span>
-          <span>Local processing mode · Assists review without legal or tax certification</span>
+          <span>ProofLens AI · Privacy first AI Expense Auditor</span>
+          <span>Local processing mode · Assists expense review without legal or tax certification</span>
         </div>
       </footer>
     </div>

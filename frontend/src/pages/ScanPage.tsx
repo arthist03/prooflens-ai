@@ -33,7 +33,7 @@ export function ScanPage() {
           Trust every number.
         </h1>
         <p className="m-0 max-w-[680px] text-base text-text-secondary [text-wrap:pretty]">
-          Extract, verify, and reconcile receipts and invoices. Free, private, and open source.
+          Open source, privacy first AI Expense Auditor that helps individuals and businesses spot where money may be leaking across receipts, invoices, and bank statements.
         </p>
       </section>
 

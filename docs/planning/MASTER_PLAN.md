@@ -2,7 +2,7 @@
 
 ## 1. Mission & Dual Objectives
 
-**ProofLens AI** (*"Trust every number."*) is an open-source, privacy-first document intelligence, arithmetic verification, and transaction reconciliation platform.
+**ProofLens AI** (*"Trust every number."*) is an open-source, privacy-first **AI Expense Auditor** that helps people and businesses find where they may be losing money—through arithmetic verification, duplicate bill detection, overcharge/tax checks, and transaction reconciliation.
 
 This project fulfills two equally important objectives:
 1. **Real Public Product:** A free, privacy-preserving web application usable worldwide by freelancers, students, bookkeepers, and small businesses—with a transparent public AI evaluation benchmark dashboard.

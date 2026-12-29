@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Product Positioning
+- **Updated** product copy and documentation to position ProofLens AI explicitly as an open-source, privacy-first **AI Expense Auditor** focused on spotting potential money leaks (overcharges, tax/arithmetic mismatches, missed discounts, duplicate bills, and unmatched transactions).
+
 ### Document Ingestion & Image Preparation
 - **Added** browser-local magic-byte file signature validation (`PNG`, `JPEG`, `WebP`, `PDF`), file-size (`10 MB`) and batch-size (`20`) caps, and pure `FIFO + Map + Set` upload queue state machine with deterministic `URL.revokeObjectURL` cleanup.
 - **Added** Scanner UI dropzone supporting multi-file upload, drag-and-drop, camera capture (with mobile input fallback), offline status detection, synthetic sample receipt generator, 90-degree rotation, and interactive region cropping.
