@@ -8,13 +8,13 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 
 | ID | Feature | Milestone | Status | Files | Automated Tests | Manual / Browser Verified |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| CORE-01 | Upload receipt and invoice images | Core Browser MVP | Planned | — | No | No |
-| CORE-02 | Drag-and-drop file support | Core Browser MVP | Planned | — | No | No |
-| CORE-03 | Camera capture support where available | Core Browser MVP | Planned | — | No | No |
-| CORE-04 | PDF document support | Core Browser MVP | Planned | — | No | No |
-| CORE-05 | Multiple document processing | Core Browser MVP | Planned | — | No | No |
-| CORE-06 | Image preview | Core Browser MVP | Planned | — | No | No |
-| CORE-07 | Image rotation and cropping | Core Browser MVP | Planned | — | No | No |
+| CORE-01 | Upload receipt and invoice images | Core Browser MVP | **Tested** | `frontend/src/features/upload/UploadDropzone.tsx`, `frontend/src/domain/fileValidation.ts` | Yes (Vitest) | Pending |
+| CORE-02 | Drag-and-drop file support | Core Browser MVP | **Tested** | `frontend/src/features/upload/UploadDropzone.tsx` | Yes (Vitest) | Pending |
+| CORE-03 | Camera capture support where available | Core Browser MVP | **Implemented** | `frontend/src/features/upload/UploadDropzone.tsx` | Partial | Pending |
+| CORE-04 | PDF document support | Core Browser MVP | **Partially implemented** (signature check & preview card; rasterization next) | `frontend/src/domain/fileValidation.ts`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
+| CORE-05 | Multiple document processing | Core Browser MVP | **Partially implemented** (bounded multi-file queue complete; OCR batching next) | `frontend/src/domain/uploadQueue.ts`, `useDocumentQueue.ts` | Yes (Vitest) | Pending |
+| CORE-06 | Image preview | Core Browser MVP | **Tested** | `frontend/src/features/upload/DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
+| CORE-07 | Image rotation and cropping | Core Browser MVP | **Tested** (rotation UI tested; crop clamped & canvas-rendered) | `frontend/src/features/upload/DocumentPreviewPane.tsx`, `fileIngestion.ts` | Yes (Vitest) | Pending |
 | CORE-08 | Image quality assessment | Core Browser MVP | Planned | — | No | No |
 | CORE-09 | OCR text extraction | Core Browser MVP | Planned | — | No | No |
 | CORE-10 | Structured field extraction | Core Browser MVP | Planned | — | No | No |
@@ -41,7 +41,7 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-31 | JSON export | Core Browser MVP | Planned | — | No | No |
 | CORE-32 | Local document history with explicit consent | Core Browser MVP | Planned | — | No | No |
 | CORE-33 | Clear all local data | Core Browser MVP | Planned | — | No | No |
-| CORE-34 | Sample document playground | Core Browser MVP | Planned | — | No | No |
+| CORE-34 | Sample document playground | Core Browser MVP | **Implemented** | `frontend/src/services/fileIngestion.ts`, `UploadDropzone.tsx` | Partial | Pending |
 | CORE-35 | Anonymous user feedback | Full-Stack Mode B | Planned | — | No | No |
 | CORE-36 | Public benchmark dashboard | ML & Evaluation | Planned | — | No | No |
 | CORE-37 | Mobile responsive interface (320px–1920px) | UI Design / Core MVP | Planned | — | No | No |

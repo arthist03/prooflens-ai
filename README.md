@@ -28,7 +28,7 @@ See [ROADMAP.md](ROADMAP.md) and [FEATURE_MATRIX.md](docs/testing/FEATURE_MATRIX
 | Capability Area | Scope | Status |
 | :--- | :--- | :--- |
 | Web & API Foundation | Accessible React + TypeScript UI shell, Light/Dark theme, FastAPI `/api/v1/health/*`, structured errors & allowlist JSON logging | **Available** |
-| Document Ingestion | Multi-file upload, drag-and-drop, camera capture, PDFs, rotation/crop, image quality scoring | In Development |
+| Document Ingestion | Multi-file upload, drag-and-drop, camera capture, magic-byte validation, image preview, 90-degree rotation, cropping, and synthetic sample playground | **Available** |
 | OCR & Extraction | Browser-local Web Worker OCR, structured fields, line items, bounding-box source highlighting | Planned |
 | Verification Engine | Exact minor-unit/`Decimal` arithmetic checks, tax/discount/refund rules, discrepancy explanations | Planned |
 | Export & Local History | Formula-safe CSV/XLSX/JSON export, opt-in IndexedDB history, one-click data wipe | Planned |

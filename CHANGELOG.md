@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Document Ingestion & Image Preparation
+- **Added** browser-local magic-byte file signature validation (`PNG`, `JPEG`, `WebP`, `PDF`), file-size (`10 MB`) and batch-size (`20`) caps, and pure `FIFO + Map + Set` upload queue state machine with deterministic `URL.revokeObjectURL` cleanup.
+- **Added** Scanner UI dropzone supporting multi-file upload, drag-and-drop, camera capture (with mobile input fallback), offline status detection, synthetic sample receipt generator, 90-degree rotation, and interactive region cropping.
+- **Added** Vitest unit and component test suites covering file signature validation, queue deduplication/memory revocation, partial batch errors, drag-and-drop PDFs, rotation, and offline state.
+
 ### Application Foundation
 - **Added** React 18 + strict TypeScript + Vite + Tailwind CSS frontend shell with accessible navigation, Light/Dark theme persistence, and Vitest test suite.
 - **Added** FastAPI modular monolith backend with `/api/v1/health/live`, `/api/v1/health/ready`, canonical `ErrorResponse` handlers, `Content-Length` size guard (`413`), and allowlist-redacted JSON logging.
