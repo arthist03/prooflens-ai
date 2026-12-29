@@ -1,0 +1,48 @@
+# ==============================================================================
+# ProofLens AI — .gitignore
+# Enforces Public Professional GitHub Repo vs. Local-Only Personal/AI Files
+# ==============================================================================
+
+# Personal learning, interview prep, and internal AI-session harness files (kept local only)
+docs/learning/
+docs/interview/
+docs/phases/
+AGENTS.md
+PROJECT_STATE.md
+docs/testing/BUG_TRACKER.md
+
+# Secrets & local environment overrides
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Node / Frontend build & dependencies
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Python / Backend virtualenvs & caches
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
