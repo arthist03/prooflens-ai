@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { StatusBanner } from '../components/ui/StatusBanner';
+import type { AuditExportRecord } from '../domain/exportFormatter';
 import type { NormalizedBbox } from '../domain/ocrTypes';
+import { ExportActionsBar } from '../features/export/ExportActionsBar';
 import { ExtractedFieldsPanel } from '../features/extraction/ExtractedFieldsPanel';
+import { LocalHistoryPanel } from '../features/history/LocalHistoryPanel';
 import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
@@ -12,6 +15,17 @@ import { useDocumentQueue } from '../hooks/useDocumentQueue';
 import { useExtractedDocument } from '../hooks/useExtractedDocument';
 import { useOcrPipeline } from '../hooks/useOcrPipeline';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import { triggerBrowserDownload } from '../services/excelExporter';
+import { createSyntheticSampleFiles } from '../services/fileIngestion';
+import {
+  clearAllLocalData,
+  deleteAuditHistoryEntry,
+  getHistoryConsent,
+  listAuditHistoryEntries,
+  saveAuditHistoryEntry,
+  setHistoryConsent,
+  type StoredAuditHistoryEntry,
+} from '../services/localHistoryStore';
 
 export function ScanPage() {
   const isOnline = useOnlineStatus();
@@ -59,6 +73,7 @@ export function ScanPage() {
   const {
     extractedDoc,
     originalSnapshot,
+    allAuditRecords,
     verificationSummary,
     taxMode,
     canUndo,
@@ -82,6 +97,41 @@ export function ScanPage() {
     fieldKey: string | null;
     bbox: NormalizedBbox | null;
   }>({ fieldKey: null, bbox: null });
+
+  const [historyConsent, setHistoryConsentState] = useState<boolean>(() => getHistoryConsent());
+  const [historyEntries, setHistoryEntries] = useState<StoredAuditHistoryEntry[]>([]);
+  const [wipeFeedback, setWipeFeedback] = useState<string | null>(null);
+
+  const refreshHistoryEntries = useCallback(async () => {
+    const entries = await listAuditHistoryEntries();
+    setHistoryEntries(entries);
+  }, []);
+
+  useEffect(() => {
+    if (historyConsent) {
+      void refreshHistoryEntries();
+    } else {
+      setHistoryEntries([]);
+    }
+  }, [historyConsent, refreshHistoryEntries]);
+
+  const currentAuditRecord: AuditExportRecord | null = useMemo(() => {
+    if (!extractedDoc || !verificationSummary) return null;
+    return {
+      documentName: selectedDocument?.name ?? extractedDoc.documentId,
+      extracted: extractedDoc,
+      originalOcrTotalMinorUnits: originalSnapshot?.totalMinorUnits.value ?? null,
+      verification: verificationSummary,
+    };
+  }, [extractedDoc, verificationSummary, selectedDocument, originalSnapshot]);
+
+  const handleDownloadSample = useCallback(async () => {
+    const samples = await createSyntheticSampleFiles();
+    const first = samples[0];
+    if (first) {
+      triggerBrowserDownload(first.name, first, first.type || 'image/png');
+    }
+  }, []);
 
   useEffect(() => {
     clearOcr();
@@ -118,6 +168,9 @@ export function ScanPage() {
         }}
         onLoadSamples={() => {
           void loadSampleDocuments();
+        }}
+        onDownloadSample={() => {
+          void handleDownloadSample();
         }}
       />
 
@@ -206,14 +259,34 @@ export function ScanPage() {
                 onRedo={redo}
                 extrasAfterFields={
                   verificationSummary ? (
-                    <VerificationSummaryCard
-                      summary={verificationSummary}
-                      originalSnapshot={originalSnapshot}
-                      currentDoc={extractedDoc}
-                      taxMode={taxMode}
-                      onChangeTaxMode={setTaxMode}
-                      onConfirmReview={setConfirmation}
-                    />
+                    <div className="flex flex-col gap-3">
+                      <VerificationSummaryCard
+                        summary={verificationSummary}
+                        originalSnapshot={originalSnapshot}
+                        currentDoc={extractedDoc}
+                        taxMode={taxMode}
+                        onChangeTaxMode={setTaxMode}
+                        onConfirmReview={setConfirmation}
+                      />
+                      <ExportActionsBar
+                        records={
+                          allAuditRecords.length > 0
+                            ? allAuditRecords
+                            : currentAuditRecord
+                              ? [currentAuditRecord]
+                              : []
+                        }
+                        historyConsentEnabled={historyConsent}
+                        onSaveCurrentToHistory={
+                          currentAuditRecord
+                            ? async () => {
+                                await saveAuditHistoryEntry(currentAuditRecord);
+                                await refreshHistoryEntries();
+                              }
+                            : undefined
+                        }
+                      />
+                    </div>
                   ) : null
                 }
               />
@@ -255,6 +328,36 @@ export function ScanPage() {
           </p>
         </Card>
       ) : null}
+
+      <LocalHistoryPanel
+        consentEnabled={historyConsent}
+        entries={historyEntries}
+        wipeFeedback={wipeFeedback}
+        onToggleConsent={(enabled) => {
+          setHistoryConsent(enabled);
+          setHistoryConsentState(enabled);
+          setWipeFeedback(
+            enabled
+              ? 'Opt-in local IndexedDB history enabled.'
+              : 'Opt-in history paused. New audits will not be saved.',
+          );
+        }}
+        onDeleteEntry={(id) => {
+          void deleteAuditHistoryEntry(id).then(() => refreshHistoryEntries());
+        }}
+        onClearAllData={() => {
+          cancelOcr();
+          clearOcr();
+          clearAllExtracted();
+          clearAll();
+          setHighlightState({ fieldKey: null, bbox: null });
+          void clearAllLocalData().then(() => {
+            setHistoryConsentState(false);
+            setHistoryEntries([]);
+            setWipeFeedback('All local IndexedDB history, consent, and active documents cleared.');
+          });
+        }}
+      />
     </div>
   );
 }

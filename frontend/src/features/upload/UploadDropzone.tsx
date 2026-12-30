@@ -1,4 +1,4 @@
-import { Camera, FilePlus2, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { Camera, Download, FilePlus2, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -7,12 +7,14 @@ interface UploadDropzoneProps {
   isBusy: boolean;
   onFilesSelected: (files: FileList | File[]) => void;
   onLoadSamples: () => void;
+  onDownloadSample?: () => void;
 }
 
 export function UploadDropzone({
   isBusy,
   onFilesSelected,
   onLoadSamples,
+  onDownloadSample,
 }: UploadDropzoneProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const cameraFallbackRef = useRef<HTMLInputElement | null>(null);
@@ -193,6 +195,18 @@ export function UploadDropzone({
               <Camera className="h-4 w-4" aria-hidden="true" />
               <span>Use camera</span>
             </Button>
+
+            {onDownloadSample ? (
+              <Button
+                variant="secondary"
+                size="md"
+                disabled={isBusy}
+                onClick={onDownloadSample}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download sample PNG</span>
+              </Button>
+            ) : null}
           </div>
 
           <p className="m-0 text-sm text-text-secondary">

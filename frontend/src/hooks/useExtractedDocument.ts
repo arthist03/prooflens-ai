@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { findDuplicatesForAll } from '../domain/duplicateDetector';
+import type { AuditExportRecord } from '../domain/exportFormatter';
 import {
   createUndoRedoState,
   pushHistory,
@@ -320,10 +321,37 @@ export function useExtractedDocument(
     setConfirmationByDocId({});
   }, []);
 
+  const allAuditRecords: AuditExportRecord[] = useMemo(() => {
+    return Object.values(allExtractedDocs).map((doc) => {
+      const conf = confirmationByDocId[doc.documentId];
+      const docTaxMode = taxModeByDocId[doc.documentId] ?? 'auto';
+      const origTotal = originalSnapshotsByDocId[doc.documentId]?.totalMinorUnits.value ?? null;
+      return {
+        documentName: documentLabelsById[doc.documentId] ?? doc.documentId,
+        extracted: doc,
+        originalOcrTotalMinorUnits: origTotal,
+        verification: verifyExtractedDocument(doc, {
+          taxMode: docTaxMode,
+          confirmedByUser: conf?.confirmed ?? false,
+          confirmationNote: conf?.note ?? null,
+          duplicates: duplicatesByDocId[doc.documentId] ?? [],
+        }),
+      };
+    });
+  }, [
+    allExtractedDocs,
+    confirmationByDocId,
+    taxModeByDocId,
+    originalSnapshotsByDocId,
+    documentLabelsById,
+    duplicatesByDocId,
+  ]);
+
   return {
     extractedDoc,
     originalSnapshot,
     allExtractedDocs,
+    allAuditRecords,
     duplicatesByDocId,
     verificationSummary,
     taxMode,

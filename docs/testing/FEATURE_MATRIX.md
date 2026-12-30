@@ -36,18 +36,18 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-26 | Unmatched transaction identification | Reconciliation | Planned | — | No | No |
 | CORE-27 | Confidence and uncertainty indicators | Core MVP / ML | **Tested** (OCR % badges, missing-field states, `insufficient_data` audit guard, date ambiguity notes) | `frontend/src/features/extraction/ExtractedFieldsPanel.tsx`, `verificationEngine.ts` | Yes (Vitest) | Pending |
 | CORE-28 | Human review workflow | Core MVP / Recon | **Tested** (editable fields, Undo/Redo, confirm-despite-warning with audit note, original vs edited snapshot) | `frontend/src/features/verification/VerificationSummaryCard.tsx`, `useExtractedDocument.ts` | Yes (Vitest) | Pending |
-| CORE-29 | CSV export (formula-safe) | Core Browser MVP | Planned | — | No | No |
-| CORE-30 | Excel export (formula-safe) | Core Browser MVP | Planned | — | No | No |
-| CORE-31 | JSON export | Core Browser MVP | Planned | — | No | No |
-| CORE-32 | Local document history with explicit consent | Core Browser MVP | Planned | — | No | No |
-| CORE-33 | Clear all local data | Core Browser MVP | Planned | — | No | No |
-| CORE-34 | Sample document playground | Core Browser MVP | **Implemented** | `frontend/src/services/fileIngestion.ts`, `UploadDropzone.tsx` | Partial | Pending |
+| CORE-29 | CSV export (formula-safe) | Core Browser MVP | **Tested** (RFC-4180 + OWASP `=,+,-,@,\t,\r` neutralization) | `frontend/src/domain/exportFormatter.ts`, `ExportActionsBar.tsx` | Yes (Vitest) | Pending |
+| CORE-30 | Excel export (formula-safe) | Core Browser MVP | **Tested** (dependency-free PKZIP OOXML `.xlsx` + XML-escaped neutralized strings + exact numeric `<v>`) | `frontend/src/services/excelExporter.ts`, `ExportActionsBar.tsx` | Yes (Vitest + Python zip check) | Pending |
+| CORE-31 | JSON export | Core Browser MVP | **Tested** (`schema_version: 1.0`, original OCR snapshot & disclaimer) | `frontend/src/domain/exportFormatter.ts`, `ExportActionsBar.tsx` | Yes (Vitest) | Pending |
+| CORE-32 | Local document history with explicit consent | Core Browser MVP | **Tested** (default-OFF opt-in consent + IndexedDB store) | `frontend/src/services/localHistoryStore.ts`, `LocalHistoryPanel.tsx` | Yes (Vitest) | Pending |
+| CORE-33 | Clear all local data | Core Browser MVP | **Tested** (wipes IndexedDB history, consent flag, active queue, and OCR state) | `frontend/src/services/localHistoryStore.ts`, `ScanPage.tsx` | Yes (Vitest) | Pending |
+| CORE-34 | Sample document playground | Core Browser MVP | **Tested** (in-browser sample ingestion + downloadable synthetic sample PNG) | `frontend/src/services/fileIngestion.ts`, `UploadDropzone.tsx`, `ScanPage.tsx` | Yes (Vitest) | Pending |
 | CORE-35 | Anonymous user feedback | Full-Stack Mode B | Planned | — | No | No |
 | CORE-36 | Public benchmark dashboard | ML & Evaluation | Planned | — | No | No |
 | CORE-37 | Mobile responsive interface (320px–1920px) | UI Design / Core MVP | Planned | — | No | No |
 | CORE-38 | Keyboard accessibility (WCAG 2.2 AA) | UI Design / Core MVP | Planned | — | No | No |
 | CORE-39 | Dark and light theme | Foundation | **Tested** | `frontend/src/hooks/useTheme.tsx`, `frontend/src/hooks/themeContext.ts`, `frontend/src/index.css` | Yes (Vitest) | No |
-| CORE-40 | Offline-capable core workflow | Core Browser MVP | Planned | — | No | No |
+| CORE-40 | Offline-capable core workflow | Core Browser MVP | **Tested** (static bundle + client-side validation/extraction/verification/export + offline indicator) | `frontend/vite.config.ts`, `ScanPage.tsx` | Yes (Vitest + `vite preview`) | Pending |
 
 ---
 
