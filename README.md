@@ -35,6 +35,7 @@ See [ROADMAP.md](ROADMAP.md) and [FEATURE_MATRIX.md](docs/testing/FEATURE_MATRIX
 | Transaction Reconciliation | CSV import, column mapping, exact minor-unit indexing, Levenshtein/Jaccard similarity, Top-K Min-Heap & 1-to-1 Hungarian bipartite matching, unmatched/split alerts & live DSA benchmark lab | **Available** |
 | Full-Stack Services (Mode B) | FastAPI `/api/v1/audit/verify`, `/api/v1/feedback`, `/api/v1/benchmarks`, `/api/v1/models`, SQLAlchemy async + Alembic migrations (`PostgreSQL`/`SQLite`), Redis cache-aside & rate limits with fallback | **Available** |
 | ML Research, RAG & Benchmarks (Mode C) | Merchant-disjoint corpus, Scikit-learn Platt calibration, PyTorch CNN (`ONNX Runtime`), PSI/KS drift monitoring, Top-K cosine RAG Q&A + LangGraph workflow & reproducible `/benchmarks` dashboard | **Available** |
+| Agent Skill (`SKILL.md`) | Portable zero-dependency Python stdlib skill for Claude Code, Codex, Cursor, and tool-enabled agents | **Available** ([skills/prooflens-ai](skills/prooflens-ai/SKILL.md)) |
 | Interactive Guided Tour & Security | Multi-route interactive Guided Tour, formula-safe `.xlsx`/CSV sanitizer, prompt-injection scrubbing, `0` prod npm vulnerabilities & automated GitHub Actions CI | **Available** |
 
 ---

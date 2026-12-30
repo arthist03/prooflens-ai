@@ -46,8 +46,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Paid/Marketplace Agensi skill bundle (keep local until deciding free vs paid listing)
-agensi-skill/
+# Ignore generated archive binaries
+*.zip
 
 # OS & Editor noise
 .DS_Store
