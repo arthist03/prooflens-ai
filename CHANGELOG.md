@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Arithmetic Verification & Duplicate Detection
+- **Added** exact integer minor-unit audit engine (`verificationEngine.ts`) checking line-item arithmetic (`qty * unit_price`), line-item sum vs subtotal, multi-component tax consistency (`CGST`/`SGST`/`VAT`), tax-exclusive vs tax-inclusive auto-detection, discounts/coupons, refunds/credit notes, service charges, and configurable rounding tolerance.
+- **Added** `insufficient_data` honesty guard refusing to declare balanced/discrepancy outcomes when subtotal/line items or total are absent, plus explicit review-assistance disclaimer.
+- **Added** cross-document duplicate detector (`duplicateDetector.ts`) catching exact invoice numbers or matching merchant+date+currency+total scans across uploaded queue items.
+- **Added** `VerificationSummaryCard` showing discrepancy deltas, check-by-check evidence, original OCR vs corrected total comparisons, tax-mode override, and human review confirmation notes (`45` frontend tests passing).
+
 ### Structured Information Extraction
 - **Added** currency-aware integer minor-unit parser & formatter (`monetary.ts`) supporting `USD`, `INR`, `EUR`, `GBP`, `JPY`, `CAD`, `AUD`, and `BHD` across US/EU separators without IEEE-754 float drift.
 - **Added** normalized `ExtractedDocument` schema and bounded `50`-step `UndoRedoState` history stacks (`extractionSchema.ts`).

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { StatusBanner } from '../components/ui/StatusBanner';
@@ -7,6 +7,7 @@ import { ExtractedFieldsPanel } from '../features/extraction/ExtractedFieldsPane
 import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
+import { VerificationSummaryCard } from '../features/verification/VerificationSummaryCard';
 import { useDocumentQueue } from '../hooks/useDocumentQueue';
 import { useExtractedDocument } from '../hooks/useExtractedDocument';
 import { useOcrPipeline } from '../hooks/useOcrPipeline';
@@ -47,8 +48,19 @@ export function ScanPage() {
 
   const selectedId = selectedDocument?.id ?? null;
 
+  const documentLabelsById = useMemo(() => {
+    const out: Record<string, string> = {};
+    for (const d of documents) {
+      out[d.id] = d.name;
+    }
+    return out;
+  }, [documents]);
+
   const {
     extractedDoc,
+    originalSnapshot,
+    verificationSummary,
+    taxMode,
     canUndo,
     canRedo,
     extractFromPages,
@@ -60,9 +72,11 @@ export function ScanPage() {
     removeLineItem,
     undo,
     redo,
+    setTaxMode,
+    setConfirmation,
     clearDocument,
     clearAllExtracted,
-  } = useExtractedDocument(selectedId);
+  } = useExtractedDocument(selectedId, documentLabelsById);
 
   const [highlightState, setHighlightState] = useState<{
     fieldKey: string | null;
@@ -190,6 +204,18 @@ export function ScanPage() {
                 onRemoveLineItem={removeLineItem}
                 onUndo={undo}
                 onRedo={redo}
+                extrasAfterFields={
+                  verificationSummary ? (
+                    <VerificationSummaryCard
+                      summary={verificationSummary}
+                      originalSnapshot={originalSnapshot}
+                      currentDoc={extractedDoc}
+                      taxMode={taxMode}
+                      onChangeTaxMode={setTaxMode}
+                      onConfirmReview={setConfirmation}
+                    />
+                  ) : null
+                }
               />
             ) : null
           }

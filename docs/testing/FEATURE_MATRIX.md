@@ -29,13 +29,13 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-19 | Line-item extraction | Core Browser MVP | **Tested** (quantity, unit price, total, manual add/edit/remove) | `frontend/src/domain/structuredExtractor.ts`, `ExtractedFieldsPanel.tsx` | Yes (Vitest) | Pending |
 | CORE-20 | Original document source highlighting | Core Browser MVP | **Tested** (click/focus field highlights normalized bbox on preview) | `frontend/src/features/extraction/ExtractedFieldsPanel.tsx`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
 | CORE-21 | Manual field editing | Core Browser MVP | **Tested** (inline validation + bounded 50-step Undo/Redo) | `frontend/src/hooks/useExtractedDocument.ts`, `ExtractedFieldsPanel.tsx` | Yes (Vitest) | Pending |
-| CORE-22 | Arithmetic verification | Core Browser MVP | Planned | — | No | No |
-| CORE-23 | Duplicate document detection | Core Browser MVP / Recon | Planned | — | No | No |
+| CORE-22 | Arithmetic verification | Core Browser MVP | **Tested** (exact minor-unit DAG checks, tax-inclusive/exclusive auto-detect, discounts, refunds, missing-data guard) | `frontend/src/domain/verificationEngine.ts`, `VerificationSummaryCard.tsx` | Yes (Vitest) | Pending |
+| CORE-23 | Duplicate document detection | Core Browser MVP / Recon | **Tested** (SHA-256 queue dedup + cross-document invoice# & merchant/date/total checks) | `frontend/src/domain/uploadQueue.ts`, `frontend/src/domain/duplicateDetector.ts` | Yes (Vitest) | Pending |
 | CORE-24 | Transaction CSV import | Reconciliation | Planned | — | No | No |
 | CORE-25 | Transaction reconciliation | Reconciliation | Planned | — | No | No |
 | CORE-26 | Unmatched transaction identification | Reconciliation | Planned | — | No | No |
-| CORE-27 | Confidence and uncertainty indicators | Core MVP / ML | Planned | — | No | No |
-| CORE-28 | Human review workflow | Core MVP / Recon | Planned | — | No | No |
+| CORE-27 | Confidence and uncertainty indicators | Core MVP / ML | **Tested** (OCR % badges, missing-field states, `insufficient_data` audit guard, date ambiguity notes) | `frontend/src/features/extraction/ExtractedFieldsPanel.tsx`, `verificationEngine.ts` | Yes (Vitest) | Pending |
+| CORE-28 | Human review workflow | Core MVP / Recon | **Tested** (editable fields, Undo/Redo, confirm-despite-warning with audit note, original vs edited snapshot) | `frontend/src/features/verification/VerificationSummaryCard.tsx`, `useExtractedDocument.ts` | Yes (Vitest) | Pending |
 | CORE-29 | CSV export (formula-safe) | Core Browser MVP | Planned | — | No | No |
 | CORE-30 | Excel export (formula-safe) | Core Browser MVP | Planned | — | No | No |
 | CORE-31 | JSON export | Core Browser MVP | Planned | — | No | No |

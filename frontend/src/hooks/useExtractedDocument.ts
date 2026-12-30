@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { findDuplicatesForAll } from '../domain/duplicateDetector';
 import {
   createUndoRedoState,
   pushHistory,
@@ -16,6 +17,11 @@ import {
 } from '../domain/monetary';
 import type { OcrPageResult } from '../domain/ocrTypes';
 import { extractStructuredDocument } from '../domain/structuredExtractor';
+import {
+  verifyExtractedDocument,
+  type TaxCalculationMode,
+  type VerificationSummary,
+} from '../domain/verificationEngine';
 
 export type EditableTextFieldKey = 'merchant' | 'invoiceNumber' | 'date';
 export type EditableMoneyFieldKey =
@@ -32,13 +38,29 @@ export interface LineItemPatch {
   totalMinorUnits?: number | null;
 }
 
-export function useExtractedDocument(selectedDocumentId: string | null) {
+export function useExtractedDocument(
+  selectedDocumentId: string | null,
+  documentLabelsById: Record<string, string> = {},
+) {
   const [historiesByDocId, setHistoriesByDocId] = useState<
     Record<string, UndoRedoState<ExtractedDocument>>
+  >({});
+  const [originalSnapshotsByDocId, setOriginalSnapshotsByDocId] = useState<
+    Record<string, ExtractedDocument>
+  >({});
+  const [taxModeByDocId, setTaxModeByDocId] = useState<Record<string, TaxCalculationMode>>({});
+  const [confirmationByDocId, setConfirmationByDocId] = useState<
+    Record<string, { confirmed: boolean; note: string | null }>
   >({});
 
   const activeHistory = selectedDocumentId ? historiesByDocId[selectedDocumentId] ?? null : null;
   const extractedDoc = activeHistory?.present ?? null;
+  const originalSnapshot = selectedDocumentId
+    ? originalSnapshotsByDocId[selectedDocumentId] ?? null
+    : null;
+  const taxMode: TaxCalculationMode =
+    (selectedDocumentId ? taxModeByDocId[selectedDocumentId] : undefined) ?? 'auto';
+  const confirmation = selectedDocumentId ? confirmationByDocId[selectedDocumentId] : undefined;
 
   const allExtractedDocs = useMemo(() => {
     const out: Record<string, ExtractedDocument> = {};
@@ -47,6 +69,21 @@ export function useExtractedDocument(selectedDocumentId: string | null) {
     }
     return out;
   }, [historiesByDocId]);
+
+  const duplicatesByDocId = useMemo(
+    () => findDuplicatesForAll(Object.values(allExtractedDocs), documentLabelsById),
+    [allExtractedDocs, documentLabelsById],
+  );
+
+  const verificationSummary: VerificationSummary | null = useMemo(() => {
+    if (!extractedDoc) return null;
+    return verifyExtractedDocument(extractedDoc, {
+      taxMode,
+      confirmedByUser: confirmation?.confirmed ?? false,
+      confirmationNote: confirmation?.note ?? null,
+      duplicates: duplicatesByDocId[extractedDoc.documentId] ?? [],
+    });
+  }, [extractedDoc, taxMode, confirmation, duplicatesByDocId]);
 
   const extractFromPages = useCallback(
     (documentId: string, pages: OcrPageResult[]): ExtractedDocument => {
@@ -58,6 +95,16 @@ export function useExtractedDocument(selectedDocumentId: string | null) {
         ...prev,
         [documentId]: createUndoRedoState(extracted, 50),
       }));
+      setOriginalSnapshotsByDocId((prev) => ({
+        ...prev,
+        [documentId]: extracted,
+      }));
+      setConfirmationByDocId((prev) => {
+        if (!(documentId in prev)) return prev;
+        const next = { ...prev };
+        delete next[documentId];
+        return next;
+      });
       return extracted;
     },
     [],
@@ -220,8 +267,45 @@ export function useExtractedDocument(selectedDocumentId: string | null) {
     });
   }, [selectedDocumentId]);
 
+  const setTaxMode = useCallback(
+    (mode: TaxCalculationMode) => {
+      if (!selectedDocumentId) return;
+      setTaxModeByDocId((prev) => ({ ...prev, [selectedDocumentId]: mode }));
+    },
+    [selectedDocumentId],
+  );
+
+  const setConfirmation = useCallback(
+    (confirmed: boolean, note?: string) => {
+      if (!selectedDocumentId) return;
+      setConfirmationByDocId((prev) => ({
+        ...prev,
+        [selectedDocumentId]: { confirmed, note: note?.trim() || null },
+      }));
+    },
+    [selectedDocumentId],
+  );
+
   const clearDocument = useCallback((documentId: string) => {
     setHistoriesByDocId((prev) => {
+      if (!(documentId in prev)) return prev;
+      const next = { ...prev };
+      delete next[documentId];
+      return next;
+    });
+    setOriginalSnapshotsByDocId((prev) => {
+      if (!(documentId in prev)) return prev;
+      const next = { ...prev };
+      delete next[documentId];
+      return next;
+    });
+    setTaxModeByDocId((prev) => {
+      if (!(documentId in prev)) return prev;
+      const next = { ...prev };
+      delete next[documentId];
+      return next;
+    });
+    setConfirmationByDocId((prev) => {
       if (!(documentId in prev)) return prev;
       const next = { ...prev };
       delete next[documentId];
@@ -231,11 +315,18 @@ export function useExtractedDocument(selectedDocumentId: string | null) {
 
   const clearAllExtracted = useCallback(() => {
     setHistoriesByDocId({});
+    setOriginalSnapshotsByDocId({});
+    setTaxModeByDocId({});
+    setConfirmationByDocId({});
   }, []);
 
   return {
     extractedDoc,
+    originalSnapshot,
     allExtractedDocs,
+    duplicatesByDocId,
+    verificationSummary,
+    taxMode,
     canUndo: (activeHistory?.past.length ?? 0) > 0,
     canRedo: (activeHistory?.future.length ?? 0) > 0,
     extractFromPages,
@@ -247,6 +338,8 @@ export function useExtractedDocument(selectedDocumentId: string | null) {
     removeLineItem,
     undo,
     redo,
+    setTaxMode,
+    setConfirmation,
     clearDocument,
     clearAllExtracted,
   };
