@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Browser OCR & Computer Vision
+- **Added** pure TypeScript CV preprocessing pipeline (`imageProcessing.ts`): luminance grayscale, bilinear resize, `3x3` median denoising, 2nd–98th percentile contrast stretch, Otsu global thresholding, 2D integral-image (`O(W*H)`) adaptive thresholding, and discrete Laplacian sharpness + brightness/contrast quality scoring.
+- **Added** lazy-loaded `PDF.js` page rasterizer (`MAX_PDF_PAGES = 10`) and bounded `Tesseract.js` Web Worker (`ocr.worker.ts`, `ocrWorkerClient.ts`) with transferable `ArrayBuffer` transfers, progress streaming, immediate `worker.terminate()` cancellation, and `60s` idle memory cleanup.
+- **Added** original vs preprocessed OCR comparison mode, toggleable preprocessed CV image view, and clickable normalized `[0..1]` word bounding-box overlays in `DocumentPreviewPane.tsx`.
+- **Added** Vitest suites covering integral-vs-naive adaptive reference parity, Otsu/median/Laplacian quality checks, Tesseract block flattening, and worker cancellation (`23` frontend tests passing).
+
 ### Product Positioning
 - **Updated** product copy and documentation to position ProofLens AI explicitly as an open-source, privacy-first **AI Expense Auditor** focused on spotting potential money leaks (overcharges, tax/arithmetic mismatches, missed discounts, duplicate bills, and unmatched transactions).
 

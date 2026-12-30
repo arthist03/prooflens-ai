@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { StatusBanner } from '../components/ui/StatusBanner';
@@ -5,6 +6,7 @@ import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
 import { useDocumentQueue } from '../hooks/useDocumentQueue';
+import { useOcrPipeline } from '../hooks/useOcrPipeline';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export function ScanPage() {
@@ -26,6 +28,26 @@ export function ScanPage() {
     dismissErrors,
   } = useDocumentQueue();
 
+  const {
+    status: ocrStatus,
+    progress: ocrProgress,
+    pages: ocrPages,
+    comparison: ocrComparison,
+    pdfPagePreviews,
+    pdfTruncatedNotice,
+    errorMessage: ocrError,
+    runOcrOnDocument,
+    compareOriginalVsPreprocessed,
+    cancelOcr,
+    clearOcr,
+  } = useOcrPipeline();
+
+  const selectedId = selectedDocument?.id ?? null;
+
+  useEffect(() => {
+    clearOcr();
+  }, [selectedId, clearOcr]);
+
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3 pt-2">
@@ -39,7 +61,7 @@ export function ScanPage() {
 
       {!isOnline ? (
         <StatusBanner tone="warning" title="Offline mode active">
-          You are currently offline. Local file validation, preview, rotation, and cropping continue to work inside your browser.
+          You are currently offline. Local file validation, preview, rotation, cropping, and cached OCR models continue to work inside your browser.
         </StatusBanner>
       ) : null}
 
@@ -90,21 +112,51 @@ export function ScanPage() {
 
       <DocumentQueueBar
         documents={documents}
-        selectedId={selectedDocument?.id ?? null}
+        selectedId={selectedId}
         onSelect={selectById}
-        onRemove={removeById}
-        onClearAll={clearAll}
+        onRemove={(id) => {
+          if (id === selectedId) {
+            cancelOcr();
+          }
+          removeById(id);
+        }}
+        onClearAll={() => {
+          cancelOcr();
+          clearOcr();
+          clearAll();
+        }}
       />
 
       {!isLoadingFiles && selectedDocument ? (
         <DocumentPreviewPane
           document={selectedDocument}
           isBusy={isLoadingFiles}
-          onRotate={rotateById}
+          ocrStatus={ocrStatus}
+          ocrProgress={ocrProgress}
+          ocrPages={ocrPages}
+          ocrComparison={ocrComparison}
+          ocrError={ocrError}
+          pdfPagePreviews={pdfPagePreviews}
+          pdfTruncatedNotice={pdfTruncatedNotice}
+          onRotate={(id, delta) => {
+            clearOcr();
+            rotateById(id, delta);
+          }}
           onApplyCrop={(id, rect) => {
+            clearOcr();
             void applyCrop(id, rect);
           }}
-          onResetEdits={resetEdits}
+          onResetEdits={(id) => {
+            clearOcr();
+            resetEdits(id);
+          }}
+          onRunOcr={(doc, method) => {
+            void runOcrOnDocument(doc, method);
+          }}
+          onCompareOcr={(doc, method) => {
+            void compareOriginalVsPreprocessed(doc, method);
+          }}
+          onCancelOcr={cancelOcr}
         />
       ) : null}
 
@@ -112,7 +164,7 @@ export function ScanPage() {
         <Card className="p-6 text-center">
           <p className="m-0 text-sm font-medium text-text-primary">No documents loaded yet</p>
           <p className="m-0 mt-1 text-xs text-text-secondary">
-            Upload a receipt image or PDF above, or click Try sample documents to test rotation, cropping, and queue controls.
+            Upload a receipt image or PDF above, or click Try sample documents to test preprocessing, browser OCR, rotation, and cropping.
           </p>
         </Card>
       ) : null}

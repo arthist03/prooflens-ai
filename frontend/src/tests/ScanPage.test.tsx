@@ -34,8 +34,11 @@ describe('ScanPage upload, preview, rotate, and offline workflows', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/bad\.png is not a supported/i);
     expect(screen.getByAltText('Preview of lunch.png')).toBeInTheDocument();
 
+    expect(screen.getByRole('button', { name: /run ocr/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /compare original vs cv/i })).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /rotate right 90 degrees/i }));
-    expect(screen.getByText('90 deg')).toBeInTheDocument();
+    expect(screen.getByText(/· 90 deg/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /remove lunch\.png/i }));
     expect(screen.getByText('No documents loaded yet')).toBeInTheDocument();

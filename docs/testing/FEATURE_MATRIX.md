@@ -11,12 +11,12 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-01 | Upload receipt and invoice images | Core Browser MVP | **Tested** | `frontend/src/features/upload/UploadDropzone.tsx`, `frontend/src/domain/fileValidation.ts` | Yes (Vitest) | Pending |
 | CORE-02 | Drag-and-drop file support | Core Browser MVP | **Tested** | `frontend/src/features/upload/UploadDropzone.tsx` | Yes (Vitest) | Pending |
 | CORE-03 | Camera capture support where available | Core Browser MVP | **Implemented** | `frontend/src/features/upload/UploadDropzone.tsx` | Partial | Pending |
-| CORE-04 | PDF document support | Core Browser MVP | **Partially implemented** (signature check & preview card; rasterization next) | `frontend/src/domain/fileValidation.ts`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
-| CORE-05 | Multiple document processing | Core Browser MVP | **Partially implemented** (bounded multi-file queue complete; OCR batching next) | `frontend/src/domain/uploadQueue.ts`, `useDocumentQueue.ts` | Yes (Vitest) | Pending |
+| CORE-04 | PDF document support | Core Browser MVP | **Implemented** (`pdfjs-dist` lazy rasterizer up to 10 pages + Web Worker OCR) | `frontend/src/services/pdfRasterizer.ts`, `useOcrPipeline.ts` | Partial | Pending |
+| CORE-05 | Multiple document processing | Core Browser MVP | **Partially implemented** (bounded multi-file queue + multi-page PDF OCR; batch OCR queue next) | `frontend/src/domain/uploadQueue.ts`, `useOcrPipeline.ts` | Yes (Vitest) | Pending |
 | CORE-06 | Image preview | Core Browser MVP | **Tested** | `frontend/src/features/upload/DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
 | CORE-07 | Image rotation and cropping | Core Browser MVP | **Tested** (rotation UI tested; crop clamped & canvas-rendered) | `frontend/src/features/upload/DocumentPreviewPane.tsx`, `fileIngestion.ts` | Yes (Vitest) | Pending |
-| CORE-08 | Image quality assessment | Core Browser MVP | Planned | — | No | No |
-| CORE-09 | OCR text extraction | Core Browser MVP | Planned | — | No | No |
+| CORE-08 | Image quality assessment | Core Browser MVP | **Tested** (brightness, contrast, Laplacian sharpness + warnings) | `frontend/src/domain/imageProcessing.ts`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
+| CORE-09 | OCR text extraction | Core Browser MVP | **Tested** (Web Worker `Tesseract.js`, progress, cancel, word bboxes, original vs CV compare) | `frontend/src/workers/ocr.worker.ts`, `ocrWorkerClient.ts`, `ocrTypes.ts` | Yes (Vitest) | Pending |
 | CORE-10 | Structured field extraction | Core Browser MVP | Planned | — | No | No |
 | CORE-11 | Merchant name extraction | Core Browser MVP | Planned | — | No | No |
 | CORE-12 | Invoice number extraction | Core Browser MVP | Planned | — | No | No |

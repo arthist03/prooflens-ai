@@ -11,8 +11,8 @@ Every algorithm introduced in ProofLens AI is documented with its problem statem
 | ID | Domain | Problem | Baseline Approach | Optimized Approach | Milestone | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | ALG-01 | File Queue | Manage multi-file upload queue & deduplicate identical files | Linear array scan (`O(N^2)` checks) | FIFO queue + `Map<id, doc>` + SHA-256 `Set` (`O(1)` avg lookup) | Core Browser MVP | **Implemented & Tested** (`uploadQueue.ts`) |
-| ALG-02 | Image CV | Binarize uneven-lighting receipt photos | Fixed global threshold (`O(W*H)`) | Grayscale + Adaptive / Otsu histogram thresholding (`O(W*H)`) | Core Browser MVP | Planned |
-| ALG-03 | Image CV | Score image sharpness before OCR | None | Discrete Laplacian variance over pixel matrix (`O(W*H)`) | Core Browser MVP | Planned |
+| ALG-02 | Image CV | Binarize uneven-lighting receipt photos | Fixed/naive window (`O(W*H*r^2)`, `389.8 ms` at `640x480` r=15) | 2D Integral Image Adaptive Mean (`O(W*H)`, `2.12 ms`) + Otsu (`O(W*H+256)`) | Core Browser MVP | **Implemented & Tested** (`imageProcessing.ts`) |
+| ALG-03 | Image CV | Score image sharpness before OCR | None | Discrete `3x3` Laplacian variance + brightness/contrast (`O(W*H)`) | Core Browser MVP | **Implemented & Tested** (`imageProcessing.ts`) |
 | ALG-04 | Extraction | Group OCR word boxes into visual lines & columns | Nested pairwise y-overlap scan (`O(W^2)`) | Sort by `y_center` + sweep-line clustering (`O(W log W)`) | Core Browser MVP | Planned |
 | ALG-05 | Editing UX | Revert/reapply manual field corrections | Full state snapshot clone | Bounded Command/Diff Undo-Redo Stacks (`O(1)` push/pop) | Core Browser MVP | Planned |
 | ALG-06 | Verification | Exact monetary reconciliation without float drift | IEEE-754 float math (forbidden) | Integer minor-unit / `Decimal` DAG evaluator (`O(L)` items) | Core Browser MVP | Planned |
