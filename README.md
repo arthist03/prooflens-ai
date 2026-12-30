@@ -32,7 +32,7 @@ See [ROADMAP.md](ROADMAP.md) and [FEATURE_MATRIX.md](docs/testing/FEATURE_MATRIX
 | OCR & Extraction | Browser-local Web Worker OCR (`Tesseract.js`), `PDF.js` page rasterization, grayscale/Otsu/integral adaptive thresholding, Laplacian blur scoring, normalized minor-unit field extraction, source bounding-box highlighting, and bounded Undo/Redo manual editing | **Available** |
 | Verification Engine | Exact minor-unit arithmetic checks (tax-exclusive & tax-inclusive auto-detection, coupons/discounts, refunds, service charges, multi-component tax, rounding tolerance), `insufficient_data` guard, cross-document duplicate detection, and human confirmation tracking | **Available** |
 | Export & Local History | Formula-injection-safe CSV, dependency-free OOXML Excel (`.xlsx`), and schema-versioned JSON exports, opt-in IndexedDB audit history, one-click Clear All Local Data, and downloadable sample receipts | **Available** |
-| Transaction Reconciliation | CSV import, column mapping, indexed + bipartite 1-to-1 matching, ambiguity explanations | Planned |
+| Transaction Reconciliation | CSV import, column mapping, exact minor-unit indexing, Levenshtein/Jaccard similarity, Top-K Min-Heap & 1-to-1 Hungarian bipartite matching, unmatched/split alerts & live DSA benchmark lab | **Available** |
 | Full-Stack & Evaluation (Mode B/C) | PostgreSQL, Redis cache/rate limits, calibrated ML reliability, ONNX Web, benchmarks, RAG/LangGraph | Planned |
 
 ---

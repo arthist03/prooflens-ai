@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { StatusBanner } from '../components/ui/StatusBanner';
+import { useAuditSession } from '../context/useAuditSession';
 import type { AuditExportRecord } from '../domain/exportFormatter';
 import type { NormalizedBbox } from '../domain/ocrTypes';
 import { ExportActionsBar } from '../features/export/ExportActionsBar';
@@ -11,9 +12,6 @@ import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
 import { VerificationSummaryCard } from '../features/verification/VerificationSummaryCard';
-import { useDocumentQueue } from '../hooks/useDocumentQueue';
-import { useExtractedDocument } from '../hooks/useExtractedDocument';
-import { useOcrPipeline } from '../hooks/useOcrPipeline';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { triggerBrowserDownload } from '../services/excelExporter';
 import { createSyntheticSampleFiles } from '../services/fileIngestion';
@@ -29,6 +27,7 @@ import {
 
 export function ScanPage() {
   const isOnline = useOnlineStatus();
+  const { queue, ocr, extraction } = useAuditSession();
   const {
     documents,
     selectedDocument,
@@ -44,7 +43,7 @@ export function ScanPage() {
     applyCrop,
     resetEdits,
     dismissErrors,
-  } = useDocumentQueue();
+  } = queue;
 
   const {
     status: ocrStatus,
@@ -58,17 +57,9 @@ export function ScanPage() {
     compareOriginalVsPreprocessed,
     cancelOcr,
     clearOcr,
-  } = useOcrPipeline();
+  } = ocr;
 
   const selectedId = selectedDocument?.id ?? null;
-
-  const documentLabelsById = useMemo(() => {
-    const out: Record<string, string> = {};
-    for (const d of documents) {
-      out[d.id] = d.name;
-    }
-    return out;
-  }, [documents]);
 
   const {
     extractedDoc,
@@ -91,7 +82,7 @@ export function ScanPage() {
     setConfirmation,
     clearDocument,
     clearAllExtracted,
-  } = useExtractedDocument(selectedId, documentLabelsById);
+  } = extraction;
 
   const [highlightState, setHighlightState] = useState<{
     fieldKey: string | null;

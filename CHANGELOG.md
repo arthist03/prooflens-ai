@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Transaction Reconciliation & Advanced DSA
+- **Added** shared `AuditSessionProvider` linking scanned/audited receipts directly from `/scan` into `/reconcile` across routes.
+- **Added** RFC-4180 bank statement CSV parser (`csvStatementParser.ts`) with heuristic & manual column mapping (`Date`, `Description`, signed `Amount` or `Debit`/`Credit`, `Currency`), POS noise cleaning, and refund sign normalization.
+- **Added** indexed + 1-to-1 maximum-weight bipartite reconciliation matcher (`reconciliationEngine.ts`) combining exact amount buckets, sorted binary-search date windows, DP Levenshtein + Jaccard similarity, fixed-size Top-K Min-Heaps, and Kuhn-Munkres Hungarian assignment (`10,000` pairs in `108.24 ms`).
+- **Added** interactive `ReconcilePage` with ambiguity resolution, unmatched charge money-leak reporting, split-payment detection, formula-safe CSV export, and a live in-browser Brute-Force vs Indexed+Hungarian benchmark table.
+
 ### Exports, Local History & Public Browser MVP
 - **Added** formula-injection-safe spreadsheet and JSON exporters (`exportFormatter.ts`, `excelExporter.ts`) neutralizing leading `=`, `+`, `-`, `@`, tab, and CR triggers across CSV and multi-sheet OOXML Excel (`.xlsx`) downloads with zero third-party npm vulnerabilities (`0` vulns in `npm audit --omit=dev`).
 - **Added** opt-in IndexedDB local audit history (`localHistoryStore.ts`, `LocalHistoryPanel.tsx`) defaulting OFF, plus one-click `"Clear all local data"`, downloadable synthetic sample receipts, and static Cloudflare Pages deployment readiness docs (`53` frontend + `5` backend tests passing).
