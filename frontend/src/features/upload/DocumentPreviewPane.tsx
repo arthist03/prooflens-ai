@@ -9,7 +9,7 @@ import {
   Undo2,
   XCircle,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { StatusBanner } from '../../components/ui/StatusBanner';
@@ -21,6 +21,7 @@ import {
 } from '../../domain/fileValidation';
 import type { ThresholdMethod } from '../../domain/imageProcessing';
 import type {
+  NormalizedBbox,
   OcrComparisonSummary,
   OcrPageResult,
   OcrProgressEvent,
@@ -38,6 +39,9 @@ interface DocumentPreviewPaneProps {
   ocrError: string | null;
   pdfPagePreviews: Array<{ pageNumber: number; url: string }>;
   pdfTruncatedNotice: string | null;
+  highlightedBbox?: NormalizedBbox | null;
+  highlightedLabel?: string | null;
+  rightColumnExtras?: ReactNode;
   onRotate: (id: string, delta: 90 | -90) => void;
   onApplyCrop: (id: string, rect: CropRect) => void;
   onResetEdits: (id: string) => void;
@@ -56,6 +60,9 @@ export function DocumentPreviewPane({
   ocrError,
   pdfPagePreviews,
   pdfTruncatedNotice,
+  highlightedBbox,
+  highlightedLabel,
+  rightColumnExtras,
   onRotate,
   onApplyCrop,
   onResetEdits,
@@ -267,6 +274,22 @@ export function DocumentPreviewPane({
                     />
                   ))
                 : null}
+
+              {highlightedBbox &&
+              !cropMode &&
+              (showPreprocessedPreview || doc.rotationDeg === 0) ? (
+                <div
+                  role="region"
+                  aria-label={`Source highlight for ${highlightedLabel ?? 'selected field'}`}
+                  className="pointer-events-none absolute rounded border-2 border-warning bg-warning/25 ring-2 ring-warning/40 transition-all duration-300 ease-ease-craft"
+                  style={{
+                    left: `${highlightedBbox.x * 100}%`,
+                    top: `${highlightedBbox.y * 100}%`,
+                    width: `${Math.max(1.5, highlightedBbox.w * 100)}%`,
+                    height: `${Math.max(1.5, highlightedBbox.h * 100)}%`,
+                  }}
+                />
+              ) : null}
             </div>
           ) : (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
@@ -503,24 +526,27 @@ export function DocumentPreviewPane({
               </div>
             ) : null}
 
-            <div>
-              <label htmlFor="rawOcrOutput" className="block text-xs font-medium text-text-secondary mb-1">
-                Extracted OCR text (Page {activeOcrPage.pageNumber})
-              </label>
+            <details className="rounded-lg border border-border bg-canvas p-2.5">
+              <summary className="cursor-pointer text-xs font-medium text-text-secondary">
+                Raw OCR text (Page {activeOcrPage.pageNumber})
+              </summary>
               <textarea
                 id="rawOcrOutput"
                 readOnly
-                rows={7}
+                aria-label={`Extracted OCR text (Page ${activeOcrPage.pageNumber})`}
+                rows={6}
                 value={activeOcrPage.text || '(No readable text detected on this page)'}
-                className="w-full rounded-lg border border-border bg-canvas p-2.5 font-mono text-xs text-text-primary"
+                className="mt-2 w-full rounded-lg border border-border bg-surface p-2 font-mono text-xs text-text-primary"
               />
-            </div>
+            </details>
           </>
         ) : (
           <StatusBanner tone="info" title="File validated locally">
             Magic byte signature ({doc.mime}) passed. Click <strong>Run OCR</strong> to analyze image sharpness, preprocess shadows, and extract word coordinates inside a Web Worker.
           </StatusBanner>
         )}
+
+        {rightColumnExtras}
       </Card>
     </div>
   );

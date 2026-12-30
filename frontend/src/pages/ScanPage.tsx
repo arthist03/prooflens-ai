@@ -1,11 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { StatusBanner } from '../components/ui/StatusBanner';
+import type { NormalizedBbox } from '../domain/ocrTypes';
+import { ExtractedFieldsPanel } from '../features/extraction/ExtractedFieldsPanel';
 import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
 import { useDocumentQueue } from '../hooks/useDocumentQueue';
+import { useExtractedDocument } from '../hooks/useExtractedDocument';
 import { useOcrPipeline } from '../hooks/useOcrPipeline';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
@@ -44,9 +47,38 @@ export function ScanPage() {
 
   const selectedId = selectedDocument?.id ?? null;
 
+  const {
+    extractedDoc,
+    canUndo,
+    canRedo,
+    extractFromPages,
+    updateTextField,
+    updateMoneyField,
+    updateCurrency,
+    addLineItem,
+    updateLineItem,
+    removeLineItem,
+    undo,
+    redo,
+    clearDocument,
+    clearAllExtracted,
+  } = useExtractedDocument(selectedId);
+
+  const [highlightState, setHighlightState] = useState<{
+    fieldKey: string | null;
+    bbox: NormalizedBbox | null;
+  }>({ fieldKey: null, bbox: null });
+
   useEffect(() => {
     clearOcr();
+    setHighlightState({ fieldKey: null, bbox: null });
   }, [selectedId, clearOcr]);
+
+  useEffect(() => {
+    if (selectedId && ocrStatus === 'completed' && ocrPages.length > 0) {
+      extractFromPages(selectedId, ocrPages);
+    }
+  }, [selectedId, ocrStatus, ocrPages, extractFromPages]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -118,11 +150,13 @@ export function ScanPage() {
           if (id === selectedId) {
             cancelOcr();
           }
+          clearDocument(id);
           removeById(id);
         }}
         onClearAll={() => {
           cancelOcr();
           clearOcr();
+          clearAllExtracted();
           clearAll();
         }}
       />
@@ -138,16 +172,43 @@ export function ScanPage() {
           ocrError={ocrError}
           pdfPagePreviews={pdfPagePreviews}
           pdfTruncatedNotice={pdfTruncatedNotice}
+          highlightedBbox={highlightState.bbox}
+          highlightedLabel={highlightState.fieldKey}
+          rightColumnExtras={
+            extractedDoc ? (
+              <ExtractedFieldsPanel
+                extracted={extractedDoc}
+                canUndo={canUndo}
+                canRedo={canRedo}
+                highlightedFieldKey={highlightState.fieldKey}
+                onHighlightField={(fieldKey, bbox) => setHighlightState({ fieldKey, bbox })}
+                onUpdateTextField={updateTextField}
+                onUpdateMoneyField={updateMoneyField}
+                onUpdateCurrency={updateCurrency}
+                onAddLineItem={addLineItem}
+                onUpdateLineItem={updateLineItem}
+                onRemoveLineItem={removeLineItem}
+                onUndo={undo}
+                onRedo={redo}
+              />
+            ) : null
+          }
           onRotate={(id, delta) => {
             clearOcr();
+            clearDocument(id);
+            setHighlightState({ fieldKey: null, bbox: null });
             rotateById(id, delta);
           }}
           onApplyCrop={(id, rect) => {
             clearOcr();
+            clearDocument(id);
+            setHighlightState({ fieldKey: null, bbox: null });
             void applyCrop(id, rect);
           }}
           onResetEdits={(id) => {
             clearOcr();
+            clearDocument(id);
+            setHighlightState({ fieldKey: null, bbox: null });
             resetEdits(id);
           }}
           onRunOcr={(doc, method) => {

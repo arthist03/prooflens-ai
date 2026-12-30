@@ -17,18 +17,18 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-07 | Image rotation and cropping | Core Browser MVP | **Tested** (rotation UI tested; crop clamped & canvas-rendered) | `frontend/src/features/upload/DocumentPreviewPane.tsx`, `fileIngestion.ts` | Yes (Vitest) | Pending |
 | CORE-08 | Image quality assessment | Core Browser MVP | **Tested** (brightness, contrast, Laplacian sharpness + warnings) | `frontend/src/domain/imageProcessing.ts`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
 | CORE-09 | OCR text extraction | Core Browser MVP | **Tested** (Web Worker `Tesseract.js`, progress, cancel, word bboxes, original vs CV compare) | `frontend/src/workers/ocr.worker.ts`, `ocrWorkerClient.ts`, `ocrTypes.ts` | Yes (Vitest) | Pending |
-| CORE-10 | Structured field extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-11 | Merchant name extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-12 | Invoice number extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-13 | Date extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-14 | Currency extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-15 | Subtotal extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-16 | Tax extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-17 | Discount extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-18 | Total extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-19 | Line-item extraction | Core Browser MVP | Planned | — | No | No |
-| CORE-20 | Original document source highlighting | Core Browser MVP | Planned | — | No | No |
-| CORE-21 | Manual field editing | Core Browser MVP | Planned | — | No | No |
+| CORE-10 | Structured field extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts`, `extractionSchema.ts` | Yes (Vitest) | Pending |
+| CORE-11 | Merchant name extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-12 | Invoice number extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-13 | Date extraction | Core Browser MVP | **Tested** (ISO, named month, `DD/MM`/`MM/DD` ambiguity note) | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-14 | Currency extraction | Core Browser MVP | **Tested** (`USD`, `INR`, `EUR`, `GBP`, `JPY`, `CAD`, `AUD`, `BHD`) | `frontend/src/domain/monetary.ts` | Yes (Vitest) | Pending |
+| CORE-15 | Subtotal extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-16 | Tax extraction | Core Browser MVP | **Tested** (single tax & multi-component CGST/SGST/VAT breakdown) | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-17 | Discount extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-18 | Total extraction | Core Browser MVP | **Tested** | `frontend/src/domain/structuredExtractor.ts` | Yes (Vitest) | Pending |
+| CORE-19 | Line-item extraction | Core Browser MVP | **Tested** (quantity, unit price, total, manual add/edit/remove) | `frontend/src/domain/structuredExtractor.ts`, `ExtractedFieldsPanel.tsx` | Yes (Vitest) | Pending |
+| CORE-20 | Original document source highlighting | Core Browser MVP | **Tested** (click/focus field highlights normalized bbox on preview) | `frontend/src/features/extraction/ExtractedFieldsPanel.tsx`, `DocumentPreviewPane.tsx` | Yes (Vitest) | Pending |
+| CORE-21 | Manual field editing | Core Browser MVP | **Tested** (inline validation + bounded 50-step Undo/Redo) | `frontend/src/hooks/useExtractedDocument.ts`, `ExtractedFieldsPanel.tsx` | Yes (Vitest) | Pending |
 | CORE-22 | Arithmetic verification | Core Browser MVP | Planned | — | No | No |
 | CORE-23 | Duplicate document detection | Core Browser MVP / Recon | Planned | — | No | No |
 | CORE-24 | Transaction CSV import | Reconciliation | Planned | — | No | No |

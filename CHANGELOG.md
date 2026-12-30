@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### Structured Information Extraction
+- **Added** currency-aware integer minor-unit parser & formatter (`monetary.ts`) supporting `USD`, `INR`, `EUR`, `GBP`, `JPY`, `CAD`, `AUD`, and `BHD` across US/EU separators without IEEE-754 float drift.
+- **Added** normalized `ExtractedDocument` schema and bounded `50`-step `UndoRedoState` history stacks (`extractionSchema.ts`).
+- **Added** `O(W log W)` spatial sweep-line clustering & multi-format date/field/line-item extractor (`structuredExtractor.ts`) isolating merchant, invoice/receipt number, ISO date, subtotal, discount, multi-component tax breakdown (e.g., CGST/SGST), service charges, total, and line items while preserving `[0..1]` source coordinates.
+- **Added** `useExtractedDocument` hook and interactive `ExtractedFieldsPanel` on the Scanner page with live click-to-highlight source bounding boxes in `DocumentPreviewPane`, Undo/Redo controls, and inline money validation (`37` frontend tests passing).
+
 ### Browser OCR & Computer Vision
 - **Added** pure TypeScript CV preprocessing pipeline (`imageProcessing.ts`): luminance grayscale, bilinear resize, `3x3` median denoising, 2nd–98th percentile contrast stretch, Otsu global thresholding, 2D integral-image (`O(W*H)`) adaptive thresholding, and discrete Laplacian sharpness + brightness/contrast quality scoring.
 - **Added** lazy-loaded `PDF.js` page rasterizer (`MAX_PDF_PAGES = 10`) and bounded `Tesseract.js` Web Worker (`ocr.worker.ts`, `ocrWorkerClient.ts`) with transferable `ArrayBuffer` transfers, progress streaming, immediate `worker.terminate()` cancellation, and `60s` idle memory cleanup.

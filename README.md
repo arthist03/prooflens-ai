@@ -29,7 +29,7 @@ See [ROADMAP.md](ROADMAP.md) and [FEATURE_MATRIX.md](docs/testing/FEATURE_MATRIX
 | :--- | :--- | :--- |
 | Web & API Foundation | Accessible React + TypeScript UI shell, Light/Dark theme, FastAPI `/api/v1/health/*`, structured errors & allowlist JSON logging | **Available** |
 | Document Ingestion | Multi-file upload, drag-and-drop, camera capture, magic-byte validation, image preview, 90-degree rotation, cropping, and synthetic sample playground | **Available** |
-| OCR & Extraction | Browser-local Web Worker OCR (`Tesseract.js`), `PDF.js` page rasterization, grayscale/Otsu/integral adaptive thresholding, Laplacian blur scoring, word bounding boxes, original vs preprocessed comparison | **Available** *(OCR & CV)* |
+| OCR & Extraction | Browser-local Web Worker OCR (`Tesseract.js`), `PDF.js` page rasterization, grayscale/Otsu/integral adaptive thresholding, Laplacian blur scoring, normalized minor-unit field extraction, source bounding-box highlighting, and bounded Undo/Redo manual editing | **Available** |
 | Verification Engine | Exact minor-unit/`Decimal` arithmetic checks, tax/discount/refund rules, discrepancy explanations | Planned |
 | Export & Local History | Formula-safe CSV/XLSX/JSON export, opt-in IndexedDB history, one-click data wipe | Planned |
 | Transaction Reconciliation | CSV import, column mapping, indexed + bipartite 1-to-1 matching, ambiguity explanations | Planned |
