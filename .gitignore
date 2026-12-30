@@ -30,10 +30,14 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# Python / Backend & ML virtualenvs, local dev DBs & caches
+# Python / Backend & ML virtualenvs, local dev DBs & generated binary artifacts
 .venv/
 backend/.venv/
 ml/.venv/
+ml/artifacts/*.pkl
+ml/artifacts/*.onnx
+ml/artifacts/*.onnx.data
+benchmarks/datasets/optical_corpus_v1/images/
 *.db
 *.sqlite3
 __pycache__/

@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### ML Calibration, Deep Learning ONNX, RAG Q&A, LangGraph, Drift Monitoring & Guided Tour
+- **Added** merchant-disjoint optical corpus builder (`ml/datasets/receipt_corpus.py`), Scikit-learn reliability calibration (`CalibratedClassifierCV`), and PyTorch `TinyReceiptCNN` exported to `ONNX Runtime`.
+- **Added** reproducible ablation evaluation runner (`benchmarks/experiments/run_benchmarks.py`) connected directly to the live `/benchmarks` dashboard (`BenchmarksPage.tsx`) without fabricated numbers.
+- **Added** Evidence-Grounded Document Q&A (`documentQa.ts`, `DocumentQaPanel.tsx`, `ml/rag/qa_engine.py`) with Top-K cosine retrieval (`ALG-09`) and deterministic integer arithmetic routing, plus typed LangGraph HITL verification workflow (`ml/agents/audit_workflow.py`) and PSI/KS drift monitoring (`ml/registry/drift_monitor.py`).
+- **Added** smooth multi-route interactive **Guided Tour** (`GuidedTourOverlay.tsx`) replayable from the header, upgraded `DocsPage`, lazy-loaded Vite route chunks, updated `.github/workflows/ci.yml`, GitHub issue templates, and security review docs.
+
 ### FastAPI Services, Relational Persistence, Redis Cache & Feedback
 - **Added** SQLAlchemy 2.0 async models & Alembic schema migrations (`feedback`, `model_versions`, `evaluation_runs`, `evaluation_metrics`, `processing_jobs`) supporting PostgreSQL and local SQLite with `Numeric(12, 6)` metrics, CHECK constraints, and composite indexes.
 - **Added** `RedisCacheService` implementing versioned Cache-Aside with TTL jitter, non-blocking `SCAN` invalidation, atomic `INCR`/`EXPIRE` rate limiting (`429`), ephemeral job TTLs, and graceful bypass fallback (`0.123 ms` warm cache hit vs `3.628 ms` uncached DB baseline).

@@ -43,9 +43,9 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-33 | Clear all local data | Core Browser MVP | **Tested** (wipes IndexedDB history, consent flag, active queue, and OCR state) | `frontend/src/services/localHistoryStore.ts`, `ScanPage.tsx` | Yes (Vitest) | Pending |
 | CORE-34 | Sample document playground | Core Browser MVP | **Tested** (in-browser sample ingestion + downloadable synthetic sample PNG) | `frontend/src/services/fileIngestion.ts`, `UploadDropzone.tsx`, `ScanPage.tsx` | Yes (Vitest) | Pending |
 | CORE-35 | Anonymous user feedback | Full-Stack Mode B | **Tested** (React form + FastAPI `/api/v1/feedback` + SQLite/Postgres + Redis rate limit + offline draft fallback) | `frontend/src/pages/FeedbackPage.tsx`, `backend/app/api/v1/feedback.py` | Yes (Vitest + Pytest) | Pending |
-| CORE-36 | Public benchmark dashboard | ML & Evaluation | Planned | — | No | No |
-| CORE-37 | Mobile responsive interface (320px–1920px) | UI Design / Core MVP | Planned | — | No | No |
-| CORE-38 | Keyboard accessibility (WCAG 2.2 AA) | UI Design / Core MVP | Planned | — | No | No |
+| CORE-36 | Public benchmark dashboard | ML & Evaluation | **Tested** (reproducible `/benchmarks` dashboard loading held-out experiments A–F & ONNX metrics) | `frontend/src/pages/BenchmarksPage.tsx`, `benchmarks/experiments/run_benchmarks.py` | Yes (Vitest + Pytest) | Pending |
+| CORE-37 | Mobile responsive interface (320px–1920px) | UI Design / Core MVP | **Implemented** (responsive Tailwind grids, flex-wrap action bars, mobile drawer nav) | `frontend/src/components/layout/AppShell.tsx`, `ScanPage.tsx`, `ReconcilePage.tsx` | Partial | Pending |
+| CORE-38 | Keyboard accessibility (WCAG 2.2 AA) | UI Design / Core MVP | **Implemented** (skip links, ARIA roles/dialogs, focus rings, Esc-dismissible Guided Tour) | `AppShell.tsx`, `GuidedTourOverlay.tsx`, `UploadDropzone.tsx` | Yes (Vitest RTL roles) | Pending |
 | CORE-39 | Dark and light theme | Foundation | **Tested** | `frontend/src/hooks/useTheme.tsx`, `frontend/src/hooks/themeContext.ts`, `frontend/src/index.css` | Yes (Vitest) | No |
 | CORE-40 | Offline-capable core workflow | Core Browser MVP | **Tested** (static bundle + client-side validation/extraction/verification/export + offline indicator) | `frontend/vite.config.ts`, `ScanPage.tsx` | Yes (Vitest + `vite preview`) | Pending |
 
@@ -56,21 +56,21 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | ID | Feature | Milestone | Status |
 | :--- | :--- | :--- | :--- |
 | ADV-01 | ML-based document classification | ML & Evaluation | Planned |
-| ADV-02 | ML-based confidence calibration | ML & Evaluation | Planned |
-| ADV-03 | Learned transaction matching | ML & Evaluation | Planned |
+| ADV-02 | ML-based confidence calibration | ML & Evaluation | **Tested** (Scikit-learn Platt `CalibratedClassifierCV` + Brier & ECE) |
+| ADV-03 | Learned transaction matching | ML & Evaluation | **Implemented baseline** (`ALG-07` indexed + Hungarian matcher) |
 | ADV-04 | Multilingual OCR | ML & Evaluation | Planned |
-| ADV-05 | Multi-currency document support | Core MVP / Recon | Planned |
-| ADV-06 | AI-assisted document question answering | GenAI & RAG | Planned |
-| ADV-07 | Semantic document retrieval | GenAI & RAG | Planned |
-| ADV-08 | Optional vision-language model integration | GenAI & RAG | Planned |
-| ADV-09 | Optional LLM integration | GenAI & RAG | Planned |
-| ADV-10 | Agentic document processing (LangGraph) | Agentic Workflows | Planned |
-| ADV-11 | Model comparison playground | ML & Evaluation | Planned |
-| ADV-12 | Automated evaluation pipelines | MLOps | Planned |
-| ADV-13 | Model performance drift monitoring | MLOps | Planned |
-| ADV-14 | Data quality monitoring | MLOps | Planned |
-| ADV-15 | Developer API (FastAPI) | Full-Stack Mode B | Planned |
-| ADV-16 | Docker-based self-hosting | Full-Stack / Release | Planned |
+| ADV-05 | Multi-currency document support | Core MVP / Recon | **Tested** (`USD`, `INR`, `EUR`, `GBP`, `JPY`, `CAD`, `AUD`, `BHD`) |
+| ADV-06 | AI-assisted document question answering | GenAI & RAG | **Tested** (`documentQa.ts` deterministic math + `qa_engine.py` Top-K retrieval) |
+| ADV-07 | Semantic document retrieval | GenAI & RAG | **Tested** (normalized TF cosine + Min-Heap `ALG-09`) |
+| ADV-08 | Optional vision-language model integration | GenAI & RAG | Planned (architecture isolated) |
+| ADV-09 | Optional LLM integration | GenAI & RAG | **Implemented cleanly** (configurable API mode boundary + prompt sanitization) |
+| ADV-10 | Agentic document processing (LangGraph) | Agentic Workflows | **Tested** (`ml/agents/audit_workflow.py` typed StateGraph HITL routing) |
+| ADV-11 | Model comparison playground | ML & Evaluation | **Tested** (`BenchmarksPage.tsx` Exp A–F + live `/reconcile` DSA bench) |
+| ADV-12 | Automated evaluation pipelines | MLOps | **Tested** (`benchmarks/experiments/run_benchmarks.py` + GitHub Actions CI) |
+| ADV-13 | Model performance drift monitoring | MLOps | **Tested** (`ml/registry/drift_monitor.py` PSI & KS tests) |
+| ADV-14 | Data quality monitoring | MLOps | **Tested** (`ml/datasets/receipt_corpus.py` EDA + leakage checks) |
+| ADV-15 | Developer API (FastAPI) | Full-Stack Mode B | **Tested** (`/api/v1/health/*`, `/audit/verify`, `/feedback`, `/benchmarks`, `/models`) |
+| ADV-16 | Docker-based self-hosting | Full-Stack / Release | **Implemented** (`infrastructure/docker/*`, requires Docker host to run) |
 | ADV-17 | Progressive Web App support | Release | Planned |
 | ADV-18 | Duplicate detection across visually different images | ML & Optimization | Planned |
 | ADV-19 | Active learning using explicitly contributed data | MLOps | Planned |

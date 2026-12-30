@@ -23,12 +23,12 @@ describe('ProofLens AI Foundation App', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 
-  it('navigates to Benchmarks and Reconcile foundation pages', () => {
+  it('navigates to Benchmarks and Reconcile pages', async () => {
     render(<App />);
     fireEvent.click(screen.getByRole('link', { name: 'Benchmarks' }));
-    expect(screen.getByRole('heading', { name: /public evaluation benchmarks/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /public evaluation benchmarks/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Reconcile' }));
-    expect(screen.getByRole('heading', { name: /transaction reconciliation/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /transaction reconciliation/i })).toBeInTheDocument();
   });
 
   it('provides safe defaults for public env config', () => {

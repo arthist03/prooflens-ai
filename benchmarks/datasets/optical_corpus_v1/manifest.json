@@ -1,0 +1,13 @@
+{
+  "dataset_version": "corpus_optical_v1",
+  "seed": 20261230,
+  "total_documents": 360,
+  "merchant_templates": 36,
+  "splits": {
+    "train": 230,
+    "val": 50,
+    "test": 80
+  },
+  "positive_rate": 0.6111,
+  "checksum_sha256": "64833f5dc2be4832"
+}

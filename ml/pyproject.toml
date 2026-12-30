@@ -1,0 +1,27 @@
+[project]
+name = "prooflens-ml"
+version = "0.2.0"
+description = "ProofLens AI Mode C reproducible ML/DL training, calibration, RAG, and evaluation pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26.0,<3.0.0",
+  "pandas>=2.2.0,<3.0.0",
+  "pillow>=11.0.0,<13.0.0",
+  "scikit-learn>=1.5.0,<2.0.0",
+  "scipy>=1.14.0,<2.0.0",
+  "onnx>=1.17.0,<2.0.0",
+  "onnxruntime>=1.20.0,<2.0.0",
+  "torch>=2.5.0,<3.0.0",
+  "langgraph>=0.2.0,<2.0.0",
+  "onnxscript>=0.7.2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.4,<9.0.0",
+  "ruff>=0.8.6,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

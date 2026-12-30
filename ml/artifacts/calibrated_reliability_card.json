@@ -1,0 +1,30 @@
+{
+  "name": "calibrated_reliability",
+  "version": "1.0.0",
+  "task": "field_reliability_calibration",
+  "features": [
+    "mean_brightness",
+    "contrast_std",
+    "laplacian_sharpness",
+    "ocr_mean_conf",
+    "arithmetic_matches",
+    "missing_field_count"
+  ],
+  "calibration_method": "sigmoid",
+  "held_out_test_samples": 80,
+  "metrics": {
+    "macro_f1": 0.6717,
+    "roc_auc": 0.816,
+    "pr_auc": 0.7984,
+    "brier_score": 0.17,
+    "ece": 0.14589,
+    "threshold": 0.75,
+    "auto_accept_coverage": 0.35,
+    "selective_accuracy": 0.8214,
+    "incorrect_acceptance_rate": 0.1786
+  },
+  "limitations": [
+    "Trained on optical grayscale receipt renders balanced against arithmetic ground truth; external real-world paper textures may shift calibration.",
+    "Does not classify legal authenticity or fraud; outputs assist review thresholding only."
+  ]
+}

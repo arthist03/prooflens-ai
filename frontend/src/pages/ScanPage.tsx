@@ -8,6 +8,7 @@ import type { NormalizedBbox } from '../domain/ocrTypes';
 import { ExportActionsBar } from '../features/export/ExportActionsBar';
 import { ExtractedFieldsPanel } from '../features/extraction/ExtractedFieldsPanel';
 import { LocalHistoryPanel } from '../features/history/LocalHistoryPanel';
+import { DocumentQaPanel } from '../features/qa/DocumentQaPanel';
 import { DocumentPreviewPane } from '../features/upload/DocumentPreviewPane';
 import { DocumentQueueBar } from '../features/upload/DocumentQueueBar';
 import { UploadDropzone } from '../features/upload/UploadDropzone';
@@ -319,6 +320,8 @@ export function ScanPage() {
           </p>
         </Card>
       ) : null}
+
+      {allAuditRecords.length > 0 ? <DocumentQaPanel records={allAuditRecords} /> : null}
 
       <LocalHistoryPanel
         consentEnabled={historyConsent}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T16:09:15.266276+00:00",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "research_question": "Can deterministic verification, image quality features, and calibrated confidence reduce incorrectly accepted extracted document fields without requiring a substantially larger AI model?",
+  "dataset": {
+    "dataset_version": "corpus_optical_v1",
+    "seed": 20261230,
+    "total_documents": 360,
+    "merchant_templates": 36,
+    "splits": {
+      "train": 230,
+      "val": 50,
+      "test": 80
+    },
+    "positive_rate": 0.6111,
+    "checksum_sha256": "64833f5dc2be4832",
+    "eda": {
+      "missing_values_total": 0,
+      "blur_levels": [
+        0.0,
+        0.2,
+        0.8,
+        1.5,
+        2.3,
+        2.9
+      ],
+      "mean_brightness": 186.86,
+      "mean_laplacian_sharpness": 26700.54,
+      "reliable_class_ratio": 0.6111
+    }
+  },
+  "experiments": [
+    {
+      "experiment": "Exp A: Raw OCR Baseline",
+      "model_type": "ocr_confidence_only",
+      "train_ms": 0.0,
+      "inference_ms_total": 0.05,
+      "macro_f1": 0.478,
+      "roc_auc": 0.6691,
+      "pr_auc": 0.7152,
+      "brier_score": 0.231,
+      "ece": 0.09897,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.125,
+      "selective_accuracy": 0.8,
+      "incorrect_acceptance_rate": 0.2
+    },
+    {
+      "experiment": "Exp B: CV Preprocessed OCR",
+      "model_type": "cv_preprocessed_ocr_conf",
+      "train_ms": 0.0,
+      "inference_ms_total": 0.05,
+      "macro_f1": 0.5506,
+      "roc_auc": 0.6509,
+      "pr_auc": 0.6633,
+      "brier_score": 0.2479,
+      "ece": 0.10795,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.2875,
+      "selective_accuracy": 0.6957,
+      "incorrect_acceptance_rate": 0.3043
+    },
+    {
+      "experiment": "Exp C: + Deterministic Arithmetic Rule",
+      "model_type": "rule_deterministic_audit",
+      "train_ms": 0.0,
+      "inference_ms_total": 0.08,
+      "macro_f1": 0.5733,
+      "roc_auc": 0.8059,
+      "pr_auc": 0.7876,
+      "brier_score": 0.1725,
+      "ece": 0.1149,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.2,
+      "selective_accuracy": 0.875,
+      "incorrect_acceptance_rate": 0.125
+    },
+    {
+      "experiment": "Exp D1: Logistic Regression",
+      "model_type": "logistic_regression",
+      "train_ms": 4.47,
+      "inference_ms_total": 0.401,
+      "macro_f1": 0.798,
+      "roc_auc": 0.834,
+      "pr_auc": 0.8089,
+      "brier_score": 0.154,
+      "ece": 0.02869,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.55,
+      "selective_accuracy": 0.8182,
+      "incorrect_acceptance_rate": 0.1818
+    },
+    {
+      "experiment": "Exp D2: Decision Tree (max_depth=4)",
+      "model_type": "decision_tree",
+      "train_ms": 1.01,
+      "inference_ms_total": 0.131,
+      "macro_f1": 0.7989,
+      "roc_auc": 0.8365,
+      "pr_auc": 0.8201,
+      "brier_score": 0.1629,
+      "ece": 0.12334,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.525,
+      "selective_accuracy": 0.8333,
+      "incorrect_acceptance_rate": 0.1667
+    },
+    {
+      "experiment": "Exp D3: Random Forest",
+      "model_type": "random_forest",
+      "train_ms": 108.72,
+      "inference_ms_total": 7.786,
+      "macro_f1": 0.7625,
+      "roc_auc": 0.8157,
+      "pr_auc": 0.7946,
+      "brier_score": 0.1637,
+      "ece": 0.08157,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.4625,
+      "selective_accuracy": 0.8378,
+      "incorrect_acceptance_rate": 0.1622
+    },
+    {
+      "experiment": "Exp D4: HistGradientBoosting",
+      "model_type": "hist_gradient_boosting",
+      "train_ms": 69.49,
+      "inference_ms_total": 2.854,
+      "macro_f1": 0.7749,
+      "roc_auc": 0.8166,
+      "pr_auc": 0.7975,
+      "brier_score": 0.1642,
+      "ece": 0.12352,
+      "threshold": 0.7,
+      "auto_accept_coverage": 0.475,
+      "selective_accuracy": 0.8421,
+      "incorrect_acceptance_rate": 0.1579
+    },
+    {
+      "experiment": "Exp E: Calibrated Gradient Boosting (Platt)",
+      "model_type": "calibrated_hgb_sigmoid",
+      "train_ms": 223.68,
+      "inference_ms_total": 10.492,
+      "macro_f1": 0.6717,
+      "roc_auc": 0.816,
+      "pr_auc": 0.7984,
+      "brier_score": 0.17,
+      "ece": 0.14589,
+      "threshold": 0.75,
+      "auto_accept_coverage": 0.35,
+      "selective_accuracy": 0.8214,
+      "incorrect_acceptance_rate": 0.1786
+    },
+    {
+      "experiment": "Exp F: Tiny PyTorch CNN -> ONNX Runtime",
+      "model_type": "pytorch_cnn_onnx",
+      "train_ms": 2474.18,
+      "inference_ms_total": 10.116,
+      "macro_f1": 0.3103,
+      "roc_auc": 0.4747,
+      "brier_score": 0.2614,
+      "onnx_size_kb": 12.92,
+      "max_pytorch_onnx_diff": 0.0,
+      "final_train_bce": 0.6653,
+      "deploy_verdict": "Keep tabular calibrated GBDT in production until CNN beats GBDT Macro-F1; CNN proves pixels alone cannot verify arithmetic consistency without OCR fields."
+    }
+  ],
+  "calibrated_model_card": {
+    "name": "calibrated_reliability",
+    "version": "1.0.0",
+    "task": "field_reliability_calibration",
+    "features": [
+      "mean_brightness",
+      "contrast_std",
+      "laplacian_sharpness",
+      "ocr_mean_conf",
+      "arithmetic_matches",
+      "missing_field_count"
+    ],
+    "calibration_method": "sigmoid",
+    "held_out_test_samples": 80,
+    "metrics": {
+      "macro_f1": 0.6717,
+      "roc_auc": 0.816,
+      "pr_auc": 0.7984,
+      "brier_score": 0.17,
+      "ece": 0.14589,
+      "threshold": 0.75,
+      "auto_accept_coverage": 0.35,
+      "selective_accuracy": 0.8214,
+      "incorrect_acceptance_rate": 0.1786
+    },
+    "limitations": [
+      "Trained on optical grayscale receipt renders balanced against arithmetic ground truth; external real-world paper textures may shift calibration.",
+      "Does not classify legal authenticity or fraud; outputs assist review thresholding only."
+    ]
+  },
+  "limitations": [
+    "Corpus uses Pillow-rendered grayscale receipt scans across 36 disjoint merchant templates rather than proprietary scanned receipts.",
+    "External real-world lighting/wrinkled paper artifacts require further validation against public SROIE/CORD captures.",
+    "Confidence calibration guides human review prioritization and never certifies legal validity or fraud absence."
+  ]
+}

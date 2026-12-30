@@ -1,7 +1,8 @@
-import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { Compass, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../hooks/themeContext';
+import { GuidedTourOverlay } from '../tour/GuidedTourOverlay';
 import { Button } from '../ui/Button';
 
 const NAV_ITEMS = [
@@ -15,6 +16,8 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
 
   return (
     <div className="min-h-screen bg-canvas text-text-primary flex flex-col">
@@ -61,6 +64,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setTourStep(0);
+                setTourOpen(true);
+              }}
+              aria-label="Start guided tour"
+            >
+              <Compass className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span className="hidden sm:inline">Guided tour</span>
+            </Button>
+
             <Button
               variant="ghost"
               size="sm"
@@ -122,8 +138,27 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             GitHub
           </a>
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => {
+              setMobileOpen(false);
+              setTourStep(0);
+              setTourOpen(true);
+            }}
+          >
+            <Compass className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Start guided tour</span>
+          </Button>
         </div>
       ) : null}
+
+      <GuidedTourOverlay
+        isOpen={tourOpen}
+        stepIndex={tourStep}
+        onClose={() => setTourOpen(false)}
+        onChangeStep={setTourStep}
+      />
 
       <main id="main-content" className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
         {children}

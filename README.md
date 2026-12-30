@@ -33,7 +33,9 @@ See [ROADMAP.md](ROADMAP.md) and [FEATURE_MATRIX.md](docs/testing/FEATURE_MATRIX
 | Verification Engine | Exact minor-unit arithmetic checks (tax-exclusive & tax-inclusive auto-detection, coupons/discounts, refunds, service charges, multi-component tax, rounding tolerance), `insufficient_data` guard, cross-document duplicate detection, and human confirmation tracking | **Available** |
 | Export & Local History | Formula-injection-safe CSV, dependency-free OOXML Excel (`.xlsx`), and schema-versioned JSON exports, opt-in IndexedDB audit history, one-click Clear All Local Data, and downloadable sample receipts | **Available** |
 | Transaction Reconciliation | CSV import, column mapping, exact minor-unit indexing, Levenshtein/Jaccard similarity, Top-K Min-Heap & 1-to-1 Hungarian bipartite matching, unmatched/split alerts & live DSA benchmark lab | **Available** |
-| Full-Stack Services (Mode B) | FastAPI `/api/v1/audit/verify`, `/api/v1/feedback`, `/api/v1/benchmarks`, `/api/v1/models`, SQLAlchemy async + Alembic migrations (`PostgreSQL`/`SQLite`), Redis cache-aside & rate limits with fallback | **Available** *(Benchmarks dataset & ML trainer next)* |
+| Full-Stack Services (Mode B) | FastAPI `/api/v1/audit/verify`, `/api/v1/feedback`, `/api/v1/benchmarks`, `/api/v1/models`, SQLAlchemy async + Alembic migrations (`PostgreSQL`/`SQLite`), Redis cache-aside & rate limits with fallback | **Available** |
+| ML Research, RAG & Benchmarks (Mode C) | Merchant-disjoint corpus, Scikit-learn Platt calibration, PyTorch CNN (`ONNX Runtime`), PSI/KS drift monitoring, Top-K cosine RAG Q&A + LangGraph workflow & reproducible `/benchmarks` dashboard | **Available** |
+| Interactive Guided Tour & Security | Multi-route interactive Guided Tour, formula-safe `.xlsx`/CSV sanitizer, prompt-injection scrubbing, `0` prod npm vulnerabilities & automated GitHub Actions CI | **Available** |
 
 ---
 
