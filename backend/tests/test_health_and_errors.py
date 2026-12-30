@@ -10,19 +10,20 @@ from app.core.logging import JsonLogFormatter
 from app.main import create_app
 
 
-def test_health_live_and_ready() -> None:
-    app = create_app()
-    client = TestClient(app)
+def test_health_live_and_ready(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    db_file = tmp_path / "health_test.db"
+    app = create_app(Settings(database_url=f"sqlite+aiosqlite:///{db_file.as_posix()}"))
+    with TestClient(app) as client:
+        live = client.get("/api/v1/health/live")
+        assert live.status_code == 200
+        assert live.json()["status"] == "ok"
+        assert live.headers["X-Content-Type-Options"] == "nosniff"
+        assert live.headers["X-Request-ID"].startswith("req_")
 
-    live = client.get("/api/v1/health/live")
-    assert live.status_code == 200
-    assert live.json()["status"] == "ok"
-    assert live.headers["X-Content-Type-Options"] == "nosniff"
-    assert live.headers["X-Request-ID"].startswith("req_")
-
-    ready = client.get("/api/v1/health/ready")
-    assert ready.status_code == 200
-    assert ready.json()["status"] == "ok"
+        ready = client.get("/api/v1/health/ready")
+        assert ready.status_code == 200
+        assert ready.json()["status"] == "ok"
+        assert ready.json()["database"] == "ok"
 
 
 def test_structured_404_error_envelope() -> None:

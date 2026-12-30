@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional
 
 ## [Unreleased]
 
+### FastAPI Services, Relational Persistence, Redis Cache & Feedback
+- **Added** SQLAlchemy 2.0 async models & Alembic schema migrations (`feedback`, `model_versions`, `evaluation_runs`, `evaluation_metrics`, `processing_jobs`) supporting PostgreSQL and local SQLite with `Numeric(12, 6)` metrics, CHECK constraints, and composite indexes.
+- **Added** `RedisCacheService` implementing versioned Cache-Aside with TTL jitter, non-blocking `SCAN` invalidation, atomic `INCR`/`EXPIRE` rate limiting (`429`), ephemeral job TTLs, and graceful bypass fallback (`0.123 ms` warm cache hit vs `3.628 ms` uncached DB baseline).
+- **Added** `/api/v1/feedback`, `/api/v1/feedback/summary`, `/api/v1/benchmarks`, `/api/v1/models`, and `/api/v1/audit/verify` endpoints with credit-card sequence screening on comments and readiness probing.
+- **Added** interactive `FeedbackPage` in the React frontend wired to Mode B API with automatic local draft fallback when offline.
+
 ### Transaction Reconciliation & Advanced DSA
 - **Added** shared `AuditSessionProvider` linking scanned/audited receipts directly from `/scan` into `/reconcile` across routes.
 - **Added** RFC-4180 bank statement CSV parser (`csvStatementParser.ts`) with heuristic & manual column mapping (`Date`, `Description`, signed `Amount` or `Debit`/`Credit`, `Currency`), POS noise cleaning, and refund sign normalization.

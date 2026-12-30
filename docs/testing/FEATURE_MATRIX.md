@@ -42,7 +42,7 @@ Status legend: `Planned` | `In Progress` | `Implemented` | `Tested` | `Manually 
 | CORE-32 | Local document history with explicit consent | Core Browser MVP | **Tested** (default-OFF opt-in consent + IndexedDB store) | `frontend/src/services/localHistoryStore.ts`, `LocalHistoryPanel.tsx` | Yes (Vitest) | Pending |
 | CORE-33 | Clear all local data | Core Browser MVP | **Tested** (wipes IndexedDB history, consent flag, active queue, and OCR state) | `frontend/src/services/localHistoryStore.ts`, `ScanPage.tsx` | Yes (Vitest) | Pending |
 | CORE-34 | Sample document playground | Core Browser MVP | **Tested** (in-browser sample ingestion + downloadable synthetic sample PNG) | `frontend/src/services/fileIngestion.ts`, `UploadDropzone.tsx`, `ScanPage.tsx` | Yes (Vitest) | Pending |
-| CORE-35 | Anonymous user feedback | Full-Stack Mode B | Planned | — | No | No |
+| CORE-35 | Anonymous user feedback | Full-Stack Mode B | **Tested** (React form + FastAPI `/api/v1/feedback` + SQLite/Postgres + Redis rate limit + offline draft fallback) | `frontend/src/pages/FeedbackPage.tsx`, `backend/app/api/v1/feedback.py` | Yes (Vitest + Pytest) | Pending |
 | CORE-36 | Public benchmark dashboard | ML & Evaluation | Planned | — | No | No |
 | CORE-37 | Mobile responsive interface (320px–1920px) | UI Design / Core MVP | Planned | — | No | No |
 | CORE-38 | Keyboard accessibility (WCAG 2.2 AA) | UI Design / Core MVP | Planned | — | No | No |

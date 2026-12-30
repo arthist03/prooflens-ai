@@ -2,10 +2,10 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { AuditSessionProvider } from './context/AuditSessionContext';
 import { ThemeProvider } from './hooks/useTheme';
+import { FeedbackPage } from './pages/FeedbackPage';
 import {
   BenchmarksPage,
   DocsPage,
-  FeedbackPage,
   NotFoundPage,
 } from './pages/PlaceholderPages';
 import { ReconcilePage } from './pages/ReconcilePage';

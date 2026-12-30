@@ -66,16 +66,6 @@ export function DocsPage() {
   );
 }
 
-export function FeedbackPage() {
-  return (
-    <ModuleNoticePage
-      title="Anonymous feedback"
-      statusTitle="Module in development"
-      summary="Privacy preserving rating and category submission without mandatory email or document payloads will connect here shortly."
-    />
-  );
-}
-
 export function NotFoundPage() {
   return (
     <div className="flex flex-col gap-4">

@@ -30,9 +30,12 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# Python / Backend virtualenvs & caches
+# Python / Backend & ML virtualenvs, local dev DBs & caches
 .venv/
 backend/.venv/
+ml/.venv/
+*.db
+*.sqlite3
 __pycache__/
 *.py[cod]
 .pytest_cache/
