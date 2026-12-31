@@ -18,6 +18,7 @@ import heapq
 import json
 import re
 from bisect import bisect_left
+from collections import deque
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -375,10 +376,10 @@ def reconcile(
             continue
         comp_r: list[int] = []
         comp_t_set: set[int] = set()
-        q = [start_r]
+        q = deque([start_r])
         visited_r[start_r] = True
         while q:
-            r_idx = q.pop(0)
+            r_idx = q.popleft()
             comp_r.append(r_idx)
             r_id = active_r[r_idx]["document_id"]
             for c in candidates_by_r[r_id]:
@@ -399,7 +400,20 @@ def reconcile(
                 if l_j is not None:
                     weights[l_i][l_j] = round(c["score"] * 10000)
 
-        assign = hungarian_max_weight(weights) if len(comp_r) <= 80 and len(comp_t) <= 80 else [-1] * len(comp_r)
+        if len(comp_r) <= 80 and len(comp_t) <= 80:
+            assign = hungarian_max_weight(weights)
+        else:
+            # Bounded greedy 1-to-1 fallback for massive connected clusters
+            assign = [-1] * len(comp_r)
+            local_used: set[int] = set()
+            for l_i, g_r in enumerate(comp_r):
+                r_id = active_r[g_r]["document_id"]
+                for c in candidates_by_r[r_id]:
+                    l_j = local_t.get(c["transaction_id"])
+                    if l_j is not None and l_j not in local_used:
+                        assign[l_i] = l_j
+                        local_used.add(l_j)
+                        break
         for l_i, l_j in enumerate(assign):
             if l_j < 0 or l_j >= len(comp_t):
                 continue
@@ -451,14 +465,25 @@ def reconcile(
         if tx["id"] not in used_t
     ]
 
-    # Split-payment two-sum check
+    # Split-payment two-sum check grouped by currency + window_days O(T + unmatched_R * E_ccy)
     split_hints: list[dict[str, Any]] = []
+    unmatched_pool_by_ccy: dict[str, list[dict[str, Any]]] = {}
+    for tx in txs:
+        if tx["id"] not in used_t and tx["amount"] > 0:
+            unmatched_pool_by_ccy.setdefault(tx["currency"], []).append(tx)
+
     for r in receipts:
         if r["document_id"] in used_r or r["total_dec"] <= 0:
             continue
         seen_amt: dict[Decimal, dict[str, Any]] = {}
-        for tx in txs:
-            if tx["id"] in used_t or tx["currency"] != r["currency"] or tx["amount"] <= 0 or tx["amount"] >= r["total_dec"]:
+        for tx in unmatched_pool_by_ccy.get(r["currency"], []):
+            if tx["amount"] >= r["total_dec"]:
+                continue
+            if (
+                r["epoch_day"] is not None
+                and tx["epoch_day"] is not None
+                and abs(r["epoch_day"] - tx["epoch_day"]) > window_days
+            ):
                 continue
             comp = r["total_dec"] - tx["amount"]
             if comp in seen_amt:

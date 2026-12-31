@@ -67,6 +67,12 @@ Execute scripts directly via CLI (`python3 scripts/<name>.py ...`) or `run_scrip
 | `scripts/reconcile_transactions.py` | Match audited receipts 1-to-1 against bank statement CSV | `--receipts <json> --csv <csv> --output <json> [--window-days 5] [--tolerance 0]` |
 | `scripts/export_audit.py` | Export formula-safe `.csv`, `.xlsx`, and `.json` workbooks | `--audit <json> [--reconciled <json>] [--csv-out] [--xlsx-out] [--json-out]` |
 
+Verify the bundled scripts anytime with zero dependencies via [test_prooflens_skill.py](tests/test_prooflens_skill.py):
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
 ## Instructions
 
 Follow these steps strictly in order whenever auditing receipts or bank statements:

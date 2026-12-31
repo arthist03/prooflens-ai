@@ -593,10 +593,11 @@ export function matchReconciliationOptimized(
     const compR: number[] = [];
     const compTSet = new Set<number>();
     const queue = [startR];
+    let qHead = 0;
     visitedR[startR] = true;
 
-    while (queue.length > 0) {
-      const rIdx = queue.shift()!;
+    while (qHead < queue.length) {
+      const rIdx = queue[qHead++]!;
       compR.push(rIdx);
       const r = activeReceipts[rIdx]!;
       for (const c of candidatesByReceipt.get(r.documentId) ?? []) {
