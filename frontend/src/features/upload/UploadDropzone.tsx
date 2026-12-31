@@ -180,6 +180,7 @@ export function UploadDropzone({
               variant="secondary"
               size="md"
               disabled={isBusy}
+              data-tour-id="tour-upload-samples"
               onClick={onLoadSamples}
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />

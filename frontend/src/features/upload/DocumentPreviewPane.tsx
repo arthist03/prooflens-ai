@@ -378,7 +378,10 @@ export function DocumentPreviewPane({
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3">
+        <div
+          data-tour-id="tour-ocr-controls"
+          className="flex flex-col gap-3 rounded-xl border border-border bg-canvas p-3"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="thresholdSelect" className="text-xs font-medium text-text-secondary">
               Threshold method

@@ -170,7 +170,11 @@ export function ExtractedFieldsPanel({
   }, [extracted.documentId, extracted.lineItems]);
 
   return (
-    <section aria-label="Structured extracted fields" className="flex flex-col gap-3">
+    <section
+      aria-label="Structured extracted fields"
+      data-tour-id="tour-extracted-fields"
+      className="flex flex-col gap-3"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="m-0 text-sm font-semibold">Extracted fields</h3>

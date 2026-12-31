@@ -61,7 +61,10 @@ export function VerificationSummaryCard({
           <h4 className="m-0 text-sm font-semibold">Expense Audit & Arithmetic Check</h4>
         </div>
 
-        <label className="flex items-center gap-1.5 text-xs text-text-secondary">
+        <label
+          data-tour-id="tour-tax-rule-switch"
+          className="flex items-center gap-1.5 text-xs text-text-secondary"
+        >
           <span>Tax rule</span>
           <select
             aria-label="Tax calculation rule"

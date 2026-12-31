@@ -1,6 +1,7 @@
 import type { AuditExportRecord } from '../domain/exportFormatter';
 
 export const HISTORY_CONSENT_STORAGE_KEY = 'prooflens_history_consent';
+export const TOUR_DISMISSED_STORAGE_KEY = 'prooflens_tour_dismissed';
 const DB_NAME = 'prooflens_local_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'audit_history';
@@ -149,6 +150,7 @@ export async function deleteAuditHistoryEntry(id: string): Promise<void> {
 export async function clearAllLocalData(): Promise<void> {
   try {
     window.localStorage.removeItem(HISTORY_CONSENT_STORAGE_KEY);
+    window.localStorage.removeItem(TOUR_DISMISSED_STORAGE_KEY);
   } catch {
     // Ignore
   }

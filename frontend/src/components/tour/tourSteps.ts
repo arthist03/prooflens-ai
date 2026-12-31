@@ -1,79 +1,148 @@
+export type TourControlKind = 'button' | 'switch' | 'tab' | 'panel';
+
 export interface TourStep {
+  id: string;
+  shortLabel: string;
   title: string;
   route: string;
   routeLabel: string;
+  targetId: string;
+  fallbackTargetId?: string;
+  targetLabel: string;
+  controlKind: TourControlKind;
   description: string;
+  howControlWorks: string;
   highlightTip: string;
 }
 
 export const GUIDED_TOUR_STEPS: TourStep[] = [
   {
+    id: 'samples',
+    shortLabel: 'Samples',
     title: '1. Drop receipts, PDFs, or load a sample',
     route: '/',
     routeLabel: 'Scan Workspace',
+    targetId: 'tour-upload-samples',
+    targetLabel: 'Try sample documents button',
+    controlKind: 'button',
     description:
-      'Start by dragging receipt images or multi-page PDFs into the dropzone, capturing via camera, or clicking Try sample documents to test immediately with zero upload.',
+      'Start by dragging receipt images or multi-page PDFs into the dropzone, capturing via camera, or clicking Try sample documents to test immediately with zero server upload.',
+    howControlWorks:
+      'Clicking Try sample documents generates synthetic receipts inside your browser so you can practice OCR, editing, and expense checks right away.',
     highlightTip:
       'All magic-byte signatures, size checks (10 MB max), and queue deduplication run locally inside your browser.',
   },
   {
-    title: '2. Enhance image quality & run Web Worker OCR',
+    id: 'ocr-switch',
+    shortLabel: 'OCR Switch',
+    title: '2. Switch thresholding & run Web Worker OCR',
     route: '/',
     routeLabel: 'Scan Workspace',
+    targetId: 'tour-ocr-controls',
+    fallbackTargetId: 'tour-upload-samples',
+    targetLabel: 'Threshold switch & Run OCR controls',
+    controlKind: 'switch',
     description:
-      'Rotate skewed receipts, crop noisy margins, and click Run OCR (or Compare original vs CV) to measure Laplacian sharpness, binarize shadows, and read word coordinates inside a background Web Worker.',
-    highlightTip: 'Zero main-thread freezing—cancel anytime with one click.',
+      'Switch between Adaptive (Integral Mean) for uneven shadows and Global Otsu for clean scans, then run Run OCR or Compare original vs CV inside a non-blocking Web Worker.',
+    howControlWorks:
+      'Adaptive thresholding adapts locally around creases and lighting glare; Otsu picks one crisp global cutoff for clean flatbed scans.',
+    highlightTip: 'Zero main-thread freezing. Cancel any OCR job cleanly in one click.',
   },
   {
-    title: '3. Trace every extracted number back to the image',
+    id: 'source-box',
+    shortLabel: 'Source Box',
+    title: '3. Trace every extracted number to its box',
     route: '/',
     routeLabel: 'Scan Workspace',
+    targetId: 'tour-extracted-fields',
+    fallbackTargetId: 'tour-ocr-controls',
+    targetLabel: 'Extracted fields & 50-step Undo/Redo',
+    controlKind: 'panel',
     description:
-      'Click any extracted field (Merchant, Subtotal, Discount, Tax, Line Items, Total) to highlight its exact [0..1] source box directly over the receipt image, and refine typos with 50-step Undo/Redo.',
+      'Select any extracted field (Merchant, Subtotal, Discount, Tax, Line Items, Total) to highlight its exact [0..1] source box directly over the receipt image.',
+    howControlWorks:
+      'Focusing or clicking any amount input jumps the visual highlight box over that region on the left receipt preview.',
     highlightTip:
       'Amounts stay exact in integer minor units across USD, INR, EUR, GBP, JPY, CAD, AUD, and BHD.',
   },
   {
-    title: '4. Audit expenses & catch potential overcharges',
+    id: 'tax-switch',
+    shortLabel: 'Tax Switch',
+    title: '4. Toggle Tax Rule to catch overcharges',
     route: '/',
     routeLabel: 'Scan Workspace',
+    targetId: 'tour-tax-rule-switch',
+    fallbackTargetId: 'tour-upload-samples',
+    targetLabel: 'Tax rule switch (Auto / Exclusive / Inclusive)',
+    controlKind: 'switch',
     description:
-      'ProofLens AI automatically cross-checks line items, multi-component taxes, discounts, refunds, tax-inclusive vs exclusive totals, and duplicate scans—highlighting exact discrepancies in plain English.',
-    highlightTip: 'Missing required subtotals trigger an honest Insufficient Data status instead of guessing.',
+      'Receipts vary: some list tax separately (exclusive), while others bake VAT or GST into the sticker price (inclusive). Switch modes to see how the Expense Audit recalculates.',
+    howControlWorks:
+      'Exclusive checks Subtotal - Discount + Tax = Total. Inclusive verifies Tax is contained inside Total and detects double-counted charges.',
+    highlightTip: 'Missing subtotals trigger an honest Insufficient Data status instead of guessing.',
   },
   {
-    title: '5. Export formula-safe reports & ask grounded Q&A',
+    id: 'privacy-switch',
+    shortLabel: 'Privacy',
+    title: '5. Control exports & opt-in IndexedDB history',
     route: '/',
     routeLabel: 'Scan Workspace',
+    targetId: 'tour-history-switch',
+    targetLabel: 'Opt-in IndexedDB history switch & Wipe button',
+    controlKind: 'switch',
     description:
-      'Download sanitized CSV, dependency-free multi-sheet Excel (.xlsx), or schema-versioned JSON reports, and ask Evidence-Grounded Q&A questions about totals, highest taxes, or flagged bills.',
+      'Download formula-safe CSV, multi-sheet Excel (.xlsx), or JSON reports. Keep local IndexedDB history off by default, or opt in only when you want audits saved across refreshes.',
+    howControlWorks:
+      'Turning this switch OFF stops saving new history, and Clear all local data immediately wipes every stored record and uploaded tab file.',
     highlightTip:
       'Leading =, +, -, @, tab, and CR triggers are neutralized automatically to prevent spreadsheet injection.',
   },
   {
-    title: '6. Reconcile bank statement CSVs 1-to-1',
+    id: 'reconcile-tab',
+    shortLabel: 'Reconcile',
+    title: '6. Switch to Reconcile & pair card statements',
     route: '/reconcile',
     routeLabel: 'Reconcile Workspace',
+    targetId: 'tour-reconcile-sample',
+    targetLabel: 'Reconcile tab · Load sample statement',
+    controlKind: 'tab',
     description:
-      'Import your card or bank statement CSV, map columns cleanly, and pair scanned receipts 1-to-1 via Hash Bucketing + Binary Search + Levenshtein + Hungarian matching to surface unmatched charges and leaks.',
+      'Switch to the Reconcile tab to import card or bank statement CSVs, map columns cleanly, and run 1-to-1 matching to spot missing receipts and unexpected recurring charges.',
+    howControlWorks:
+      'Loads sample bank rows so you can adjust date/amount tolerance switches and see Matched, Ambiguous, and Unmatched transactions immediately.',
     highlightTip:
-      'Try the built-in Live Benchmark table to measure Brute Force vs Indexed + Hungarian runtime.',
+      'Also includes the Live DSA Benchmark button comparing Brute Force vs Indexed + Hungarian runtime.',
   },
   {
-    title: '7. Inspect reproducible ML & calibration benchmarks',
+    id: 'benchmarks-tab',
+    shortLabel: 'Benchmarks',
+    title: '7. Inspect model & calibration benchmarks',
     route: '/benchmarks',
     routeLabel: 'Benchmarks Dashboard',
+    targetId: 'tour-benchmarks-table',
+    fallbackTargetId: 'tour-tab-benchmarks',
+    targetLabel: 'Benchmarks tab · Experiment comparison table',
+    controlKind: 'tab',
     description:
-      'Review real held-out evaluation runs comparing Raw OCR, CV preprocessing, deterministic verification, Scikit-learn calibration, and PyTorch/ONNX models on merchant-disjoint splits.',
+      'Switch to the Benchmarks tab to inspect real held-out evaluation runs comparing Raw OCR, deterministic verification, Scikit-learn calibration, and PyTorch/ONNX models.',
+    howControlWorks:
+      'Compare Macro F1, ROC-AUC, Brier Score, ECE calibration error, and Selective Accuracy across merchant-disjoint test documents.',
     highlightTip:
-      'Only real measured metrics from evaluation artifacts or Mode B APIs are shown—never fabricated scores.',
+      'Only recorded evaluation artifacts or Mode B APIs appear here—never synthetic accuracy numbers.',
   },
   {
-    title: '8. Stay in control of privacy & share feedback',
+    id: 'theme-switch',
+    shortLabel: 'Theme',
+    title: '8. Toggle Dark / Light theme & share feedback',
     route: '/feedback',
     routeLabel: 'Feedback & Privacy',
+    targetId: 'tour-theme-switch',
+    targetLabel: 'Header Dark / Light theme switch',
+    controlKind: 'switch',
     description:
-      'Local history persistence in IndexedDB is strictly opt-in (default OFF), and Clear all local data wipes everything in one click. Share optional rating feedback without an email or financial payload.',
-    highlightTip: 'You can replay this Guided Tour anytime from the header.',
+      'Toggle between high-contrast Light and Dark themes anytime from the header switch, and share optional feedback with zero required email or financial data.',
+    howControlWorks:
+      'Switches all CSS surface, border, and contrast tokens instantly while keeping tabular numbers crisp in low-light or bright environments.',
+    highlightTip: 'Replay or jump to any step tab anytime from the Guided tour header button.',
   },
 ];

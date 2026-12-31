@@ -44,7 +44,10 @@ export function LocalHistoryPanel({
         By default, documents are processed exclusively inside your browser tab with zero remote storage. Enable opt-in history only if you want audit summaries kept in local IndexedDB across refreshes.
       </p>
 
-      <label className="flex items-center gap-2 text-xs font-medium text-text-primary cursor-pointer">
+      <label
+        data-tour-id="tour-history-switch"
+        className="flex items-center gap-2 text-xs font-medium text-text-primary cursor-pointer"
+      >
         <input
           type="checkbox"
           checked={consentEnabled}

@@ -9,7 +9,7 @@ import {
   Link2,
   Upload,
 } from 'lucide-react';
-import { useMemo, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -117,7 +117,7 @@ export function ReconcilePage() {
     return mapCsvRowsToTransactions(csvRows, mapping);
   }, [csvRows, mapping]);
 
-  const loadCsvContent = (text: string) => {
+  const loadCsvContent = useCallback((text: string) => {
     setCsvError(null);
     const parsed = parseRawCsv(text);
     if (parsed.headers.length < 2 || parsed.rows.length === 0) {
@@ -129,7 +129,16 @@ export function ReconcilePage() {
     setMapping(inferCsvColumnMapping(parsed.headers));
     setReconcileResult(null);
     setManualConfirmedIds({});
-  };
+  }, []);
+
+  useEffect(() => {
+    const onLoadSample = () => {
+      setCsvTextDraft(SAMPLE_BANK_CSV);
+      loadCsvContent(SAMPLE_BANK_CSV);
+    };
+    window.addEventListener('prooflens:load-sample-csv', onLoadSample);
+    return () => window.removeEventListener('prooflens:load-sample-csv', onLoadSample);
+  }, [loadCsvContent]);
 
   const handleCsvFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -261,6 +270,7 @@ export function ReconcilePage() {
             <Button
               variant="secondary"
               size="sm"
+              data-tour-id="tour-reconcile-sample"
               onClick={() => {
                 setCsvTextDraft(SAMPLE_BANK_CSV);
                 loadCsvContent(SAMPLE_BANK_CSV);

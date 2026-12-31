@@ -149,7 +149,7 @@ export function BenchmarksPage() {
             </div>
           ) : null}
 
-          <Card className="p-4 flex flex-col gap-3">
+          <Card data-tour-id="tour-benchmarks-table" className="p-4 flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-4 w-4 text-primary" aria-hidden="true" />
               <h2 className="m-0 text-base font-semibold">

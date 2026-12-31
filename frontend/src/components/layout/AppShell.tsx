@@ -2,8 +2,21 @@ import { Compass, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../hooks/themeContext';
+import { TOUR_DISMISSED_STORAGE_KEY } from '../../services/localHistoryStore';
 import { GuidedTourOverlay } from '../tour/GuidedTourOverlay';
 import { Button } from '../ui/Button';
+
+function shouldAutoStartTour(): boolean {
+  try {
+    if (window.localStorage.getItem(TOUR_DISMISSED_STORAGE_KEY) === 'true') {
+      return false;
+    }
+    const path = window.location.pathname;
+    return path === '/' || path === '/scan';
+  } catch {
+    return true;
+  }
+}
 
 const NAV_ITEMS = [
   { to: '/', label: 'Scan' },
@@ -16,8 +29,17 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [tourOpen, setTourOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState<boolean>(() => shouldAutoStartTour());
   const [tourStep, setTourStep] = useState(0);
+
+  const handleCloseTour = () => {
+    setTourOpen(false);
+    try {
+      window.localStorage.setItem(TOUR_DISMISSED_STORAGE_KEY, 'true');
+    } catch {
+      // Ignore storage restriction errors in hardened environments.
+    }
+  };
 
   return (
     <div className="min-h-screen bg-canvas text-text-primary flex flex-col">
@@ -35,12 +57,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>ProofLens AI</span>
           </NavLink>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary" data-tour-id="tour-nav-tabs" className="hidden md:flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
+                data-tour-id={`tour-tab-${item.to === '/' ? 'scan' : item.to.slice(1)}`}
                 className={({ isActive }) =>
                   [
                     'rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-300 ease-ease-craft whitespace-nowrap',
@@ -80,6 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="sm"
+              data-tour-id="tour-theme-switch"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
             >
@@ -156,7 +180,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GuidedTourOverlay
         isOpen={tourOpen}
         stepIndex={tourStep}
-        onClose={() => setTourOpen(false)}
+        onClose={handleCloseTour}
         onChangeStep={setTourStep}
       />
 
