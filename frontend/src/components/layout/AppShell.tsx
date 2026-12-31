@@ -1,4 +1,4 @@
-import { Compass, FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { Compass, Menu, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../hooks/themeContext';
@@ -53,7 +53,28 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="sticky top-3 z-40 px-4 pt-3">
         <header className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-2 backdrop-blur-md">
           <NavLink to="/" className="inline-flex items-center gap-2 font-semibold text-text-primary whitespace-nowrap">
-            <FileText className="h-5 w-5 text-primary" aria-hidden="true" />
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              className="h-6 w-6 shrink-0"
+              aria-hidden="true"
+            >
+              <rect width="64" height="64" rx="16" fill="#2563EB" />
+              <circle cx="27" cy="27" r="14" stroke="#FFFFFF" strokeWidth="5" />
+              <path
+                d="M21.5 27.5L25.5 31.5L33 23"
+                stroke="#FFFFFF"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M37.5 37.5L47.5 47.5"
+                stroke="#FFFFFF"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+              />
+            </svg>
             <span>ProofLens AI</span>
           </NavLink>
 
