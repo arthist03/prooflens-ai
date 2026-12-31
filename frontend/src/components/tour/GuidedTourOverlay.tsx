@@ -224,7 +224,10 @@ export function GuidedTourOverlay({
           style={{
             top: Math.max(4, targetRect.top - 4),
             left: Math.max(4, targetRect.left - 4),
-            width: targetRect.width + 8,
+            width:
+              typeof window !== 'undefined'
+                ? Math.min(targetRect.width + 8, Math.max(32, window.innerWidth - Math.max(4, targetRect.left - 4) - 4))
+                : targetRect.width + 8,
             height: targetRect.height + 8,
           }}
         />
@@ -348,7 +351,7 @@ export function GuidedTourOverlay({
           </p>
         ) : null}
 
-        <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-border">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border">
           <div className="flex items-center gap-2">
             <button
               type="button"

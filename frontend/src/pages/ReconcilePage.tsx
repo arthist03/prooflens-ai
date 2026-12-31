@@ -550,7 +550,7 @@ export function ReconcilePage() {
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                           <span className="text-warning font-medium flex items-center gap-1">
                             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            Tie detected — choose transaction:
+                            Tie detected - choose transaction:
                           </span>
                           {m.alternatives.slice(0, 3).map((alt) => (
                             <Button
@@ -587,7 +587,7 @@ export function ReconcilePage() {
                 Unmatched Bank Transactions ({reconcileResult.unmatchedTransactions.length})
               </h3>
               <p className="m-0 text-xs text-text-secondary">
-                Charges on your statement without a matching scanned receipt—review for forgotten subscriptions or missing documentation.
+                Charges on your statement without a matching scanned receipt - review for forgotten subscriptions or missing documentation.
               </p>
               <ul className="m-0 list-none p-0 flex flex-col gap-1.5 text-xs">
                 {reconcileResult.unmatchedTransactions.map((tx) => (
@@ -631,7 +631,7 @@ export function ReconcilePage() {
             </p>
           </div>
           <Button variant="secondary" size="sm" onClick={runDsaBenchmark}>
-            <span>Run live benchmark (10–3,000 rows)</span>
+            <span>Run live benchmark (10-3,000 rows)</span>
           </Button>
         </div>
 

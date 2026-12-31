@@ -22,7 +22,7 @@ interface EvidenceChunk {
 }
 
 const QA_DISCLAIMER =
-  'Answers are grounded strictly in extracted document data using deterministic integer math—never fabricated amounts.';
+  'Answers are grounded strictly in extracted document data using deterministic integer math - never fabricated amounts.';
 
 /**
  * Strip prompt-injection patterns from untrusted document strings before retrieval/display.

@@ -95,7 +95,7 @@ export function BenchmarksPage() {
           Public evaluation benchmarks
         </h1>
         <p className="m-0 max-w-[740px] text-sm text-text-secondary [text-wrap:pretty]">
-          Reproducible experiments measured on merchant-disjoint held-out test splits. Every table below is populated directly from recorded benchmark outputs—zero placeholder numbers.
+          Reproducible experiments measured on merchant-disjoint held-out test splits. Every table below is populated directly from recorded benchmark outputs - zero placeholder numbers.
         </p>
       </section>
 
@@ -143,7 +143,7 @@ export function BenchmarksPage() {
               <Card className="p-3">
                 <div className="text-text-secondary">Seed & checksum</div>
                 <div className="mt-1 font-mono font-semibold tabular-nums">
-                  {data.dataset.seed ?? '—'} · {data.dataset.checksum_sha256 ?? '—'}
+                  {data.dataset.seed ?? '-'} · {data.dataset.checksum_sha256 ?? '-'}
                 </div>
               </Card>
             </div>
@@ -180,16 +180,16 @@ export function BenchmarksPage() {
                       <td className="py-2 pr-3">{exp.macro_f1.toFixed(4)}</td>
                       <td className="py-2 pr-3">{exp.roc_auc.toFixed(4)}</td>
                       <td className="py-2 pr-3">{exp.brier_score.toFixed(4)}</td>
-                      <td className="py-2 pr-3">{exp.ece !== undefined ? exp.ece.toFixed(4) : '—'}</td>
+                      <td className="py-2 pr-3">{exp.ece !== undefined ? exp.ece.toFixed(4) : '-'}</td>
                       <td className="py-2 pr-3 text-success font-semibold">
                         {exp.selective_accuracy !== undefined
                           ? `${(exp.selective_accuracy * 100).toFixed(1)}%`
-                          : '—'}
+                          : '-'}
                       </td>
                       <td className="py-2 pr-3">
                         {exp.incorrect_acceptance_rate !== undefined
                           ? `${(exp.incorrect_acceptance_rate * 100).toFixed(1)}%`
-                          : '—'}
+                          : '-'}
                       </td>
                       <td className="py-2">{exp.inference_ms_total.toFixed(2)}</td>
                     </tr>

@@ -254,7 +254,7 @@ export function ExtractedFieldsPanel({
         >
           {(Object.keys(CURRENCY_SPECS) as CurrencyCode[]).map((code) => (
             <option key={code} value={code}>
-              {code} ({CURRENCY_SPECS[code].symbol}) — {CURRENCY_SPECS[code].scale} decimal digits
+              {code} ({CURRENCY_SPECS[code].symbol}) - {CURRENCY_SPECS[code].scale} decimal digits
             </option>
           ))}
         </select>

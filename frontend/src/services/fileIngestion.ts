@@ -241,7 +241,7 @@ export async function createSyntheticSampleFiles(): Promise<File[]> {
 
     ctx.fillStyle = '#64748B';
     ctx.font = '15px sans-serif';
-    ctx.fillText('SYNTHETIC SAMPLE RECEIPT — GENERATED LOCALLY', 44, 736);
+    ctx.fillText('SYNTHETIC SAMPLE RECEIPT - GENERATED LOCALLY', 44, 736);
 
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (blob) {

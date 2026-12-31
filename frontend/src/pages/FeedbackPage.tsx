@@ -228,7 +228,7 @@ export function FeedbackPage() {
                 <div className="rounded-lg border border-border bg-canvas p-2.5">
                   <div className="text-text-secondary">Mean rating</div>
                   <div className="mt-1 font-mono text-lg font-semibold tabular-nums">
-                    {apiSummary.mean_rating ?? '—'}
+                    {apiSummary.mean_rating ?? '-'}
                   </div>
                 </div>
               </div>
@@ -265,7 +265,7 @@ export function FeedbackPage() {
               <ul className="m-0 list-none p-0 flex flex-col gap-1">
                 {localDrafts.map((d, i) => (
                   <li key={`${d.savedAt}_${i}`} className="text-text-secondary">
-                    {d.rating}/5 ({d.category}) {d.comment ? `— ${d.comment}` : ''}
+                    {d.rating}/5 ({d.category}) {d.comment ? `- ${d.comment}` : ''}
                   </li>
                 ))}
               </ul>

@@ -50,8 +50,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
 
-      <div className="sticky top-3 z-40 px-4 pt-3">
-        <header className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-2 backdrop-blur-md">
+      <div className="sticky top-3 z-40 px-2 sm:px-4 pt-3">
+        <header className="mx-auto flex max-w-[1120px] items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-border bg-surface/90 px-3 sm:px-4 py-2 backdrop-blur-md">
           <NavLink to="/" className="inline-flex items-center gap-2 font-semibold text-text-primary whitespace-nowrap">
             <svg
               viewBox="0 0 64 64"
@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>ProofLens AI</span>
           </NavLink>
 
-          <nav aria-label="Primary" data-tour-id="tour-nav-tabs" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary" data-tour-id="tour-nav-tabs" className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <Button
               variant="secondary"
               size="sm"
@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden min-w-[44px] min-h-[44px]"
+              className="lg:hidden min-w-[44px] min-h-[44px]"
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
@@ -155,7 +155,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col gap-3 bg-canvas/95 p-6 backdrop-blur-md md:hidden"
+          className="fixed inset-0 z-50 flex flex-col gap-3 bg-canvas/95 p-6 backdrop-blur-md lg:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="font-semibold text-base">ProofLens AI</span>

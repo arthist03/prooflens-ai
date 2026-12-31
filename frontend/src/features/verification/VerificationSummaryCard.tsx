@@ -145,7 +145,7 @@ export function VerificationSummaryCard({
             id="audit-confirm-note"
             type="text"
             value={noteDraft}
-            placeholder="e.g. Verified paper receipt — merchant rounded 1 cent"
+            placeholder="e.g. Verified paper receipt - merchant rounded 1 cent"
             onChange={(e) => setNoteDraft(e.target.value)}
             className="w-full rounded border border-border bg-canvas px-2 py-1 text-xs text-text-primary"
           />
