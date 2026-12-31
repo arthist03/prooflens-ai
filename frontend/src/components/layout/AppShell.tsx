@@ -1,16 +1,23 @@
-import { Compass, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../hooks/themeContext';
-import { TOUR_DISMISSED_STORAGE_KEY } from '../../services/localHistoryStore';
+import {
+  acceptEssentialCookies,
+  declineEssentialCookies,
+  getCookieConsentStatus,
+  isTourDismissedByCookie,
+  markTourDismissedIfConsented,
+} from '../../services/cookieConsent';
 import { GuidedTourOverlay } from '../tour/GuidedTourOverlay';
 import { Button } from '../ui/Button';
+import { CookieConsentBanner } from '../ui/CookieConsentBanner';
 
 function shouldAutoStartTour(): boolean {
+  if (isTourDismissedByCookie()) {
+    return false;
+  }
   try {
-    if (window.localStorage.getItem(TOUR_DISMISSED_STORAGE_KEY) === 'true') {
-      return false;
-    }
     const path = window.location.pathname;
     return path === '/' || path === '/scan';
   } catch {
@@ -31,14 +38,23 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState<boolean>(() => shouldAutoStartTour());
   const [tourStep, setTourStep] = useState(0);
+  const [cookiePromptVisible, setCookiePromptVisible] = useState<boolean>(
+    () => getCookieConsentStatus() !== 'accepted',
+  );
 
   const handleCloseTour = () => {
     setTourOpen(false);
-    try {
-      window.localStorage.setItem(TOUR_DISMISSED_STORAGE_KEY, 'true');
-    } catch {
-      // Ignore storage restriction errors in hardened environments.
-    }
+    markTourDismissedIfConsented();
+  };
+
+  const handleAcceptCookies = () => {
+    acceptEssentialCookies();
+    setCookiePromptVisible(false);
+  };
+
+  const handleDeclineCookies = () => {
+    declineEssentialCookies();
+    setCookiePromptVisible(false);
   };
 
   return (
@@ -109,19 +125,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setTourStep(0);
-                setTourOpen(true);
-              }}
-              aria-label="Start guided tour"
-            >
-              <Compass className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span className="hidden sm:inline">Guided tour</span>
-            </Button>
-
-            <Button
               variant="ghost"
               size="sm"
               data-tour-id="tour-theme-switch"
@@ -183,18 +186,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             GitHub
           </a>
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={() => {
-              setMobileOpen(false);
-              setTourStep(0);
-              setTourOpen(true);
-            }}
-          >
-            <Compass className="h-4 w-4 text-primary" aria-hidden="true" />
-            <span>Start guided tour</span>
-          </Button>
         </div>
       ) : null}
 
@@ -203,6 +194,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         stepIndex={tourStep}
         onClose={handleCloseTour}
         onChangeStep={setTourStep}
+      />
+
+      <CookieConsentBanner
+        visible={cookiePromptVisible}
+        tourOpen={tourOpen}
+        onAccept={handleAcceptCookies}
+        onDecline={handleDeclineCookies}
       />
 
       <main id="main-content" className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">

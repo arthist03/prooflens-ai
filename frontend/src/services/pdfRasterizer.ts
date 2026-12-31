@@ -1,7 +1,17 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+let pdfjsLibPromise: Promise<typeof import('pdfjs-dist')> | null = null;
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+async function getPdfJs() {
+  if (!pdfjsLibPromise) {
+    pdfjsLibPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([lib, workerMod]) => {
+      lib.GlobalWorkerOptions.workerSrc = workerMod.default;
+      return lib;
+    });
+  }
+  return pdfjsLibPromise;
+}
 
 export const MAX_PDF_PAGES = 10;
 export const MAX_RASTER_DIMENSION_PX = 2000;
@@ -69,7 +79,7 @@ export async function rasterizePdfUrl(
   pdfUrl: string,
   onPageProgress?: (page: number, total: number) => void,
 ): Promise<{ pages: RasterizedPage[]; totalDocPages: number; truncated: boolean }> {
-  const response = await fetch(pdfUrl);
+  const [pdfjsLib, response] = await Promise.all([getPdfJs(), fetch(pdfUrl)]);
   const data = new Uint8Array(await response.arrayBuffer());
   const loadingTask = pdfjsLib.getDocument({ data });
   const pdfDoc = await loadingTask.promise;

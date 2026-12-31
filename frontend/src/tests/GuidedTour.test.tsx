@@ -1,29 +1,53 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { TOUR_DISMISSED_STORAGE_KEY } from '../services/localHistoryStore';
+import {
+  clearConsentCookies,
+  getCookieConsentStatus,
+  isTourDismissedByCookie,
+} from '../services/cookieConsent';
 
-describe('Interactive Guided Tour across routes and switches', () => {
+describe('Interactive Guided Tour & Cookie Consent', () => {
   beforeEach(() => {
     window.history.pushState({}, '', '/');
-    window.localStorage.removeItem(TOUR_DISMISSED_STORAGE_KEY);
+    clearConsentCookies();
   });
 
-  it('auto-starts on first visit, remembers dismissal across reloads, and reopens manually', () => {
-    const firstRender = render(<App />);
+  it('auto-starts without a header tour button and shows again on reload if cookies are declined', () => {
+    const firstVisit = render(<App />);
+
+    expect(screen.queryByRole('button', { name: /start guided tour/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /guided tour step 1/i })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: /cookie preferences/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /decline/i }));
+    fireEvent.click(screen.getByRole('button', { name: /close guided tour/i }));
+    expect(getCookieConsentStatus()).toBe('unset');
+    expect(isTourDismissedByCookie()).toBe(false);
+
+    firstVisit.unmount();
+
+    // Refresh without accepted cookies: guided tour & cookie prompt show again
+    render(<App />);
+    expect(screen.getByRole('dialog', { name: /guided tour step 1/i })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: /cookie preferences/i })).toBeInTheDocument();
+  });
+
+  it('does not show the guided tour again on reload once user accepts cookies', () => {
+    const firstVisit = render(<App />);
     expect(screen.getByRole('dialog', { name: /guided tour step 1/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /close guided tour/i }));
-    expect(screen.queryByRole('dialog', { name: /guided tour/i })).not.toBeInTheDocument();
-    expect(window.localStorage.getItem(TOUR_DISMISSED_STORAGE_KEY)).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: /accept cookies/i }));
+    expect(screen.queryByRole('complementary', { name: /cookie preferences/i })).not.toBeInTheDocument();
+    expect(getCookieConsentStatus()).toBe('accepted');
+    expect(isTourDismissedByCookie()).toBe(true);
 
-    firstRender.unmount();
+    firstVisit.unmount();
 
+    // Subsequent reload after agreeing to cookies skips the tour automatically
     render(<App />);
     expect(screen.queryByRole('dialog', { name: /guided tour/i })).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /start guided tour/i }));
-    expect(screen.getByRole('dialog', { name: /guided tour step 1/i })).toBeInTheDocument();
+    expect(screen.queryByRole('complementary', { name: /cookie preferences/i })).not.toBeInTheDocument();
   });
 
   it('runs live switches across steps and navigates via dot tabs', async () => {

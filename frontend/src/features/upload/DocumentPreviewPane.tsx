@@ -398,6 +398,12 @@ export function DocumentPreviewPane({
             </select>
           </div>
 
+          {ocrStatus === 'idle' && ocrPages.length === 0 ? (
+            <p className="m-0 text-xs text-text-secondary">
+              Click <strong>Run OCR</strong> below to read text, check math, and highlight sources.
+            </p>
+          ) : null}
+
           <div className="flex flex-wrap gap-2">
             <Button
               variant="primary"

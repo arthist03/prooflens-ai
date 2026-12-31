@@ -58,6 +58,7 @@ export function GuidedTourOverlay({
       return;
     }
 
+    let cancelled = false;
     let attachedEl: Element | null = null;
     const handleDirectInteraction = () => markInteracted(step.id);
 
@@ -71,6 +72,7 @@ export function GuidedTourOverlay({
     };
 
     const syncTargetRect = () => {
+      if (cancelled) return;
       const el = findTarget();
       if (el !== attachedEl) {
         if (attachedEl) {
@@ -85,25 +87,37 @@ export function GuidedTourOverlay({
       }
 
       if (!el) {
-        setTargetRect(null);
+        setTargetRect((prev) => (prev === null ? prev : null));
         return;
       }
 
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) {
-        setTargetRect(null);
+        setTargetRect((prev) => (prev === null ? prev : null));
         return;
       }
 
-      setTargetRect({
-        top: rect.top,
-        left: rect.left,
-        width: rect.width,
-        height: rect.height,
+      setTargetRect((prev) => {
+        if (
+          prev &&
+          prev.top === rect.top &&
+          prev.left === rect.left &&
+          prev.width === rect.width &&
+          prev.height === rect.height
+        ) {
+          return prev;
+        }
+        return {
+          top: rect.top,
+          left: rect.left,
+          width: rect.width,
+          height: rect.height,
+        };
       });
     };
 
     const scrollAndMeasure = () => {
+      if (cancelled) return;
       const el = findTarget();
       if (el && typeof (el as HTMLElement).scrollIntoView === 'function') {
         try {
@@ -126,6 +140,7 @@ export function GuidedTourOverlay({
     observer?.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', syncTargetRect);
       window.removeEventListener('scroll', syncTargetRect, true);
